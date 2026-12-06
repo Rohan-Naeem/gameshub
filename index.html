@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku and Pong. No downloads, no sign-up. Works on phone and desktop." />
+<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman. No downloads, no sign-up. Works on phone and desktop." />
 <link rel="icon" href="data:," />
 <title>HTML5 Games Hub — Play Snake, Tetris, 2048 & More Free Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -256,7 +256,62 @@
   .sud-pad{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
   .sud-pad .tbtn{width:48px;height:48px;font-family:"JetBrains Mono",monospace;font-size:1.05rem}
 
-  /* ---------- Data / SEO section ---------- */
+  /* ---------- Data / SEO section ---------- */  /* tictactoe */
+  .ttt-grid{display:grid;grid-template-columns:repeat(3,min(24vw,110px));gap:8px}
+  .ttt-cell{
+    aspect-ratio:1;border-radius:12px;border:1px solid #333b47;background:var(--stage-2);
+    color:var(--stage-ink);font-size:clamp(2rem,8vw,2.8rem);font-weight:900;min-height:0;padding:0;
+    font-family:"JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center;
+  }
+  .ttt-cell.sel{box-shadow:inset 0 0 0 3px var(--lime)}
+  .ttt-cell.x{color:#a3e635}
+  .ttt-cell.o{color:#fb7185}
+
+  /* connect four */
+  .cf-colbtns{display:flex;gap:6px}
+  .cf-colbtn{
+    width:min(11vw,54px);min-height:44px;border-radius:10px;border:1px solid #333b47;
+    background:var(--stage-2);color:var(--stage-ink);font-weight:800;font-size:1rem;padding:0;
+  }
+  .cf-colbtn.sel{background:var(--lime);border-color:var(--lime);color:#131702}
+  .cf-board{display:flex;flex-direction:column;gap:6px}
+  .cf-row{display:flex;gap:6px}
+  .cf-cell{
+    width:min(11vw,54px);aspect-ratio:1;border-radius:50%;border:1px solid #333b47;
+    background:var(--stage-2);min-height:0;padding:0;
+  }
+  .cf-cell.you{background:#a3e635;border-color:#a3e635}
+  .cf-cell.cpu{background:#fb7185;border-color:#fb7185}
+  .cf-cell.sel{box-shadow:0 0 0 3px var(--lime)}
+
+  /* whack-a-mole */
+  .whack-grid{display:grid;grid-template-columns:repeat(3,min(24vw,110px));gap:10px}
+  .whack-hole{
+    aspect-ratio:1;border-radius:50%;border:1px solid #333b47;background:#0a0c0f;min-height:0;padding:0;
+    font-size:clamp(1.8rem,7vw,2.4rem);display:flex;align-items:center;justify-content:center;
+  }
+  .whack-hole.up{background:#2e4a1f;border-color:#65a30d}
+
+  /* simon says */
+  .simon-grid{display:grid;grid-template-columns:repeat(2,min(28vw,130px));gap:10px}
+  .simon-pad{aspect-ratio:1;border-radius:16px;border:2px solid #333b47;min-height:0;padding:0;opacity:.5}
+  .simon-pad.lit{opacity:1;box-shadow:0 0 26px rgba(255,255,255,.4)}
+  .simon-pad.g{background:#16a34a}
+  .simon-pad.r{background:#dc2626}
+  .simon-pad.y{background:#ca8a04}
+  .simon-pad.b{background:#2563eb}
+
+  /* hangman */
+  .hang-word{
+    font-family:"JetBrains Mono",monospace;font-size:clamp(1.3rem,5vw,1.9rem);
+    letter-spacing:.3em;color:var(--stage-ink);font-weight:700;text-align:center;
+  }
+  .hang-draw{font-family:"JetBrains Mono",monospace;color:#b9c0ca;white-space:pre;text-align:center;font-size:.85rem;line-height:1.35;margin:0}
+  .hang-letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
+  .hang-letters .tbtn{width:44px;height:44px;font-size:.95rem}
+  .hang-letters .tbtn.used{opacity:.3}
+
+
   section.block{margin:52px 0 0}
   section.block h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900;margin:0 0 10px;letter-spacing:-.01em}
   section.block .sub{color:var(--ink-soft);max-width:64ch;margin:0 0 20px}
@@ -297,9 +352,9 @@
 <header class="hero">
   <div class="wrap">
     <h1>Free HTML5 games, <span class="hl">ready to play</span> in your browser</h1>
-    <p class="lede">One hub, ten complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku and Pong. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
+    <p class="lede">One hub, fifteen complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
     <div class="hero-stats">
-      <div class="stat"><b>10</b><span>games live now</span></div>
+      <div class="stat"><b>15</b><span>games live now</span></div>
       <div class="stat"><b>0</b><span>downloads needed</span></div>
       <div class="stat"><b>100%</b><span>free, no sign-up</span></div>
       <div class="stat"><b class="mono">49,600</b><span>monthly searches for Snake keywords alone</span></div>
@@ -447,6 +502,72 @@
         <button class="play-btn" data-play="pong">Play Pong</button>
       </div>
     </article>
+
+    <article class="card" data-cat="puzzle classic" data-game="tictactoe">
+      <div class="card-art">
+        <span class="card-tag">Classic</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#39424f" stroke-width="3"><line x1="38" y1="12" x2="38" y2="88"/><line x1="62" y1="12" x2="62" y2="88"/><line x1="12" y1="38" x2="88" y2="38"/><line x1="12" y1="62" x2="88" y2="62"/></g><g font-family="JetBrains Mono, monospace" font-weight="700" font-size="20" text-anchor="middle"><text x="25" y="33" fill="#a3e635">X</text><text x="75" y="33" fill="#fb7185">O</text><text x="50" y="58" fill="#a3e635">X</text><text x="25" y="83" fill="#fb7185">O</text></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Tic-Tac-Toe</h3>
+        <p>Three in a row wins. You play X against the computer — it blocks your lines, so think ahead.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player vs CPU</span><span>Keyboard + touch</span></div>
+        <button class="play-btn" data-play="tictactoe">Play Tic-Tac-Toe</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle classic" data-game="connect4">
+      <div class="card-art">
+        <span class="card-tag">Classic</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="20" cy="20" r="9" fill="#232933"/><circle cx="40" cy="20" r="9" fill="#232933"/><circle cx="60" cy="20" r="9" fill="#232933"/><circle cx="80" cy="20" r="9" fill="#232933"/><circle cx="20" cy="45" r="9" fill="#232933"/><circle cx="40" cy="45" r="9" fill="#232933"/><circle cx="60" cy="45" r="9" fill="#232933"/><circle cx="80" cy="45" r="9" fill="#232933"/><circle cx="20" cy="72" r="9" fill="#a3e635"/><circle cx="40" cy="72" r="9" fill="#a3e635"/><circle cx="60" cy="72" r="9" fill="#a3e635"/><circle cx="80" cy="72" r="9" fill="#a3e635"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Connect Four</h3>
+        <p>Drop your discs and line up four in a row — across, down or diagonally — before the computer does.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player vs CPU</span><span>Keyboard + touch</span></div>
+        <button class="play-btn" data-play="connect4">Play Connect Four</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="arcade" data-game="whack">
+      <div class="card-art">
+        <span class="card-tag">Arcade</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="84" rx="34" ry="9" fill="#232933"/><circle cx="50" cy="60" r="18" fill="#b45309"/><circle cx="43" cy="54" r="3" fill="#101318"/><circle cx="57" cy="54" r="3" fill="#101318"/><ellipse cx="50" cy="64" rx="6" ry="4" fill="#fbbf24"/><circle cx="34" cy="46" r="6" fill="#b45309"/><circle cx="66" cy="46" r="6" fill="#b45309"/><rect x="68" y="10" width="9" height="32" rx="3" transform="rotate(32 72 26)" fill="#8b5a2b"/><rect x="58" y="4" width="30" height="15" rx="4" transform="rotate(32 73 11)" fill="#d97706"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Whack-a-Mole</h3>
+        <p>Thirty seconds on the clock. Moles pop up at random — whack as many as you can for +10 each.</p>
+        <div class="card-meta"><span>Arcade</span><span>1 player</span><span>Tap / keys 1–9</span></div>
+        <button class="play-btn" data-play="whack">Play Whack-a-Mole</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle" data-game="simon">
+      <div class="card-art">
+        <span class="card-tag">Brain game</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g><rect x="12" y="12" width="36" height="36" rx="8" fill="#16a34a"/><rect x="52" y="12" width="36" height="36" rx="8" fill="#dc2626"/><rect x="12" y="52" width="36" height="36" rx="8" fill="#ca8a04"/><rect x="52" y="52" width="36" height="36" rx="8" fill="#2563eb"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Simon Says</h3>
+        <p>Watch the pads light up, then repeat the pattern. Each round adds one more step — how far can you go?</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Keyboard + touch</span></div>
+        <button class="play-btn" data-play="simon">Play Simon Says</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle classic" data-game="hangman">
+      <div class="card-art">
+        <span class="card-tag">Word game</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#39424f" stroke-width="4" stroke-linecap="round"><line x1="20" y1="88" x2="80" y2="88"/><line x1="30" y1="88" x2="30" y2="14"/><line x1="30" y1="14" x2="66" y2="14"/><line x1="66" y1="14" x2="66" y2="28"/></g><circle cx="66" cy="38" r="10" fill="none" stroke="#eef1e6" stroke-width="3"/><line x1="66" y1="48" x2="66" y2="66" stroke="#eef1e6" stroke-width="3"/><line x1="66" y1="54" x2="54" y2="62" stroke="#eef1e6" stroke-width="3"/><line x1="66" y1="54" x2="78" y2="62" stroke="#eef1e6" stroke-width="3"/><line x1="66" y1="66" x2="56" y2="80" stroke="#eef1e6" stroke-width="3"/><line x1="66" y1="66" x2="76" y2="80" stroke="#eef1e6" stroke-width="3"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Hangman</h3>
+        <p>Guess the hidden word one letter at a time. Six wrong guesses and the drawing is done — can you save it?</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Keyboard + touch</span></div>
+        <button class="play-btn" data-play="hangman">Play Hangman</button>
+      </div>
+    </article>
+
   </div>
 
   <!-- ============ PLAYER STAGE ============ -->
@@ -467,6 +588,11 @@
         <button class="stage-tab" role="tab" data-play="minesweeper" aria-selected="false">Minesweeper</button>
         <button class="stage-tab" role="tab" data-play="sudoku" aria-selected="false">Sudoku</button>
         <button class="stage-tab" role="tab" data-play="pong" aria-selected="false">Pong</button>
+        <button class="stage-tab" role="tab" data-play="tictactoe" aria-selected="false">Tic-Tac-Toe</button>
+        <button class="stage-tab" role="tab" data-play="connect4" aria-selected="false">Connect Four</button>
+        <button class="stage-tab" role="tab" data-play="whack" aria-selected="false">Whack-a-Mole</button>
+        <button class="stage-tab" role="tab" data-play="simon" aria-selected="false">Simon Says</button>
+        <button class="stage-tab" role="tab" data-play="hangman" aria-selected="false">Hangman</button>
       </div>
     </div>
 
@@ -697,6 +823,101 @@
       </div>
 
     </div>
+
+      <!-- TIC-TAC-TOE -->
+      <div class="game-pane" id="pane-tictactoe">
+        <div class="hud">
+          <div class="score-box"><small>You (X)</small><b id="tttYou">0</b></div>
+          <div class="score-box"><small>CPU (O)</small><b id="tttCpu">0</b></div>
+          <div class="score-box"><small>Draws</small><b id="tttDraw">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="tttPause">Pause</button>
+          <button class="stage-btn primary" id="tttRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="ttt-grid" id="tttGrid" aria-label="Tic-Tac-Toe board"></div>
+          <div class="game-msg" id="tttMsg">Your move — pick an empty square.</div>
+          <p class="howto"><b>How to play:</b> tap a square (or move with the <kbd>arrow keys</kbd> and press <kbd>Enter</kbd>). You are X, the computer is O. Get three in a row — across, down or diagonally — before it does. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- CONNECT FOUR -->
+      <div class="game-pane" id="pane-connect4">
+        <div class="hud">
+          <div class="score-box"><small>You</small><b id="cfYou">0</b></div>
+          <div class="score-box"><small>CPU</small><b id="cfCpu">0</b></div>
+          <div class="score-box"><small>Turn</small><b id="cfTurn">You</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="cfPause">Pause</button>
+          <button class="stage-btn primary" id="cfRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="cf-colbtns" id="cfColBtns" role="group" aria-label="Choose a column"></div>
+          <div class="cf-board" id="cfBoard" aria-label="Connect Four board"></div>
+          <div class="game-msg" id="cfMsg">Your turn — drop a disc into a column.</div>
+          <p class="howto"><b>How to play:</b> pick a column with <kbd>←</kbd><kbd>→</kbd> and press <kbd>Enter</kbd>, or tap a column button or a cell. Your discs are green, the computer's are red. Line up four in a row — across, down or diagonally — to win. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- WHACK-A-MOLE -->
+      <div class="game-pane" id="pane-whack">
+        <div class="hud">
+          <div class="score-box"><small>Score</small><b id="whackScore">0</b></div>
+          <div class="score-box"><small>Best</small><b id="whackBest">0</b></div>
+          <div class="score-box"><small>Time</small><b id="whackTime">30</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="whackPause">Pause</button>
+          <button class="stage-btn primary" id="whackRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="whack-grid" id="whackGrid" aria-label="Whack-a-Mole board"></div>
+          <div class="game-msg" id="whackMsg">Press Start — moles pop up for 30 seconds. Whack as many as you can.</div>
+          <button class="stage-btn primary" id="whackStart" style="min-width:180px">Start game</button>
+          <p class="howto"><b>How to play:</b> tap a mole (or press <kbd>1</kbd>–<kbd>9</kbd> for the matching hole) the moment it pops up. Each hit is +10 points; a miss costs nothing. <kbd>P</kbd> pauses and freezes the clock.</p>
+        </div>
+      </div>
+
+      <!-- SIMON SAYS -->
+      <div class="game-pane" id="pane-simon">
+        <div class="hud">
+          <div class="score-box"><small>Round</small><b id="simonRound">1</b></div>
+          <div class="score-box"><small>Best round</small><b id="simonBest">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="simonPause">Pause</button>
+          <button class="stage-btn primary" id="simonRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="simon-grid" id="simonGrid" aria-label="Simon Says pads">
+            <button class="simon-pad g" type="button" data-simon="0" aria-label="Green pad"></button>
+            <button class="simon-pad r" type="button" data-simon="1" aria-label="Red pad"></button>
+            <button class="simon-pad y" type="button" data-simon="2" aria-label="Yellow pad"></button>
+            <button class="simon-pad b" type="button" data-simon="3" aria-label="Blue pad"></button>
+          </div>
+          <div class="game-msg" id="simonMsg">Press Start — watch the pads, then repeat the pattern.</div>
+          <button class="stage-btn primary" id="simonStart" style="min-width:180px">Start game</button>
+          <p class="howto"><b>How to play:</b> watch the pads light up, then tap them in the same order — or press <kbd>1</kbd>–<kbd>4</kbd> (green, red, yellow, blue). Each round adds one more step. One wrong pad ends the run. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- HANGMAN -->
+      <div class="game-pane" id="pane-hangman">
+        <div class="hud">
+          <div class="score-box"><small>Words won</small><b id="hangWins">0</b></div>
+          <div class="score-box"><small>Wrong</small><b id="hangWrong">0 / 6</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="hangPause">Pause</button>
+          <button class="stage-btn primary" id="hangRestart">New word</button>
+        </div>
+        <div class="play-area">
+          <pre class="hang-draw" id="hangDraw" aria-hidden="true"></pre>
+          <div class="hang-word" id="hangWord" aria-label="Word to guess"></div>
+          <div class="game-msg" id="hangMsg">Guess the hidden word — type a letter or tap one below.</div>
+          <div class="hang-letters" id="hangLetters" role="group" aria-label="Letter buttons"></div>
+          <p class="howto"><b>How to play:</b> guess letters with your keyboard (<kbd>A</kbd>–<kbd>Z</kbd>) or the buttons. Each wrong guess draws one more part of the hangman — 6 wrong guesses and the word wins. <kbd>P</kbd> pauses and hides the word.</p>
+        </div>
+      </div>
+
+
   </section>
 
   <!-- ============ KEYWORD RESEARCH ============ -->
@@ -724,7 +945,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper and Sudoku checks are still pending. Block Breaker, Dino Runner, Minesweeper and Sudoku were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
+    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -737,7 +958,7 @@
       </details>
       <details>
         <summary>Do the games work on a phone?</summary>
-        <p>Yes. Snake, Tetris, 2048, Block Breaker and Pong have on-screen controls, Dino Runner is tap-to-jump, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, and Flappy Bird is a single tap. On desktop, the keyboard controls are listed under each game.</p>
+        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, and Flappy Bird is a single tap. On desktop, the keyboard controls are listed under each game.</p>
       </details>
       <details>
         <summary>Which game should I start with?</summary>
@@ -745,7 +966,7 @@
       </details>
       <details>
         <summary>Are more games coming?</summary>
-        <p>Yes — the hub grows in daily batches of five. The latest batch added Block Breaker, Dino Runner, Minesweeper, Sudoku and Pong alongside the original five games. New games get added to this same hub rather than split across separate sites.</p>
+        <p>Yes — the hub grows in daily batches of five. The latest batch added Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman alongside the first ten games. New games get added to this same hub rather than split across separate sites.</p>
       </details>
       <details>
         <summary>Do my high scores get saved?</summary>
@@ -759,7 +980,7 @@
 <footer>
   <div class="wrap">
     <span><strong>HTML5 Games Hub</strong> — free browser games, no downloads.</span>
-    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong</span>
+    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman</span>
   </div>
 </footer>
 
@@ -779,7 +1000,12 @@ var GAMES = {
   dino:   { title:'Now playing: Dino Runner',   sub:'Jump the cacti and run as far as you can.' },
   minesweeper:{ title:'Now playing: Minesweeper', sub:'Clear every safe cell without stepping on a mine.' },
   sudoku: { title:'Now playing: Sudoku',       sub:'Fill every row, column and box with 1 to 9.' },
-  pong:   { title:'Now playing: Pong',         sub:'Beat the computer paddle — first to 7 wins.' }
+  pong:   { title:'Now playing: Pong',         sub:'Beat the computer paddle — first to 7 wins.' },
+  tictactoe:{ title:'Now playing: Tic-Tac-Toe', sub:'Three in a row wins. You are X.' },
+  connect4:{ title:'Now playing: Connect Four', sub:'Line up four discs before the computer does.' },
+  whack:  { title:'Now playing: Whack-a-Mole', sub:'Whack the moles as fast as they pop up.' },
+  simon:  { title:'Now playing: Simon Says',  sub:'Watch the pattern, then repeat it.' },
+  hangman:{ title:'Now playing: Hangman',      sub:'Guess the hidden word before the drawing is done.' }
 };
 var active = 'snake';
 var stoppers = {}; // name -> fn that halts loops
@@ -2211,7 +2437,518 @@ var Pong = (function(){
   };
 })();
 
-/* ================= WIRING ================= */
+/* ================= WIRING ================= *//* ================= TIC-TAC-TOE ================= */
+var TicTacToe = (function(){
+  var gridEl = document.getElementById('tttGrid');
+  var elYou = document.getElementById('tttYou'), elCpu = document.getElementById('tttCpu'),
+      elDraw = document.getElementById('tttDraw'), elMsg = document.getElementById('tttMsg'),
+      elPause = document.getElementById('tttPause');
+  var board, turn, over, paused, sel, youWins = 0, cpuWins = 0, draws = 0;
+  var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  function winner(b){
+    for (var i=0;i<LINES.length;i++){
+      var L = LINES[i];
+      if (b[L[0]] && b[L[0]] === b[L[1]] && b[L[0]] === b[L[2]]) return b[L[0]];
+    }
+    return null;
+  }
+  function full(b){ for (var i=0;i<9;i++) if (!b[i]) return false; return true; }
+  function render(){
+    gridEl.innerHTML = '';
+    for (var i=0;i<9;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ttt-cell' + (board[i] === 'X' ? ' x' : board[i] === 'O' ? ' o' : '') + (i === sel ? ' sel' : '');
+        b.textContent = board[i] || '';
+        b.setAttribute('aria-label', 'Square ' + (i+1) + (board[i] ? ', ' + board[i] : ', empty'));
+        b.addEventListener('click', function(){ place(i); });
+        gridEl.appendChild(b);
+      })(i);
+    }
+  }
+  function sync(){
+    elYou.textContent = youWins; elCpu.textContent = cpuWins; elDraw.textContent = draws;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function endTurn(){
+    var w = winner(board);
+    if (w === 'X'){ youWins++; elMsg.textContent = 'You win this round! Hit Restart for another.'; over = true; }
+    else if (w === 'O'){ cpuWins++; elMsg.textContent = 'Computer wins this round. Hit Restart for a rematch.'; over = true; }
+    else if (full(board)){ draws++; elMsg.textContent = 'It is a draw. Hit Restart for another round.'; over = true; }
+    else { turn = 'X'; elMsg.textContent = 'Your move — pick an empty square.'; }
+    sync();
+  }
+  function cpuMove(){
+    if (over || paused) return;
+    var i;
+    for (i=0;i<9;i++){ if (!board[i]){ board[i] = 'O'; if (winner(board) === 'O'){ render(); endTurn(); return; } board[i] = ''; } }
+    for (i=0;i<9;i++){ if (!board[i]){ board[i] = 'X'; if (winner(board) === 'X'){ board[i] = 'O'; render(); endTurn(); return; } board[i] = ''; } }
+    var pref = [4,0,2,6,8,1,3,5,7];
+    for (var p=0;p<pref.length;p++){ if (!board[pref[p]]){ board[pref[p]] = 'O'; render(); endTurn(); return; } }
+  }
+  function place(i){
+    if (over || paused || turn !== 'X' || board[i]) return;
+    board[i] = 'X'; render();
+    if (winner(board) || full(board)){ endTurn(); return; }
+    turn = 'O'; elMsg.textContent = 'Computer is thinking…';
+    setTimeout(function(){ if (!over && !paused) cpuMove(); }, 350);
+  }
+  function togglePause(){
+    if (over) return;
+    paused = !paused; sync(); render();
+    elMsg.textContent = paused ? 'Paused — hit Resume to keep playing.' : 'Your move — pick an empty square.';
+  }
+  function start(){
+    board = ['','','','','','','','',''];
+    turn = 'X'; over = false; paused = false; sel = 4;
+    render(); sync();
+    elMsg.textContent = 'Your move — pick an empty square.';
+  }
+  elPause.addEventListener('click', togglePause);
+  document.getElementById('tttRestart').addEventListener('click', start);
+  start();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      var arrows = { ArrowUp:[-1,0], ArrowDown:[1,0], ArrowLeft:[0,-1], ArrowRight:[0,1] };
+      if (arrows[k]){
+        var r = Math.max(0, Math.min(2, Math.floor(sel/3) + arrows[k][0]));
+        var c = Math.max(0, Math.min(2, (sel%3) + arrows[k][1]));
+        sel = r*3 + c; render(); return true;
+      }
+      if (k === 'Enter' || k === ' '){ place(sel); return true; }
+      return false;
+    },
+    stop: function(){ paused = true; sync(); }
+  };
+})();
+
+/* ================= CONNECT FOUR ================= */
+var ConnectFour = (function(){
+  var boardEl = document.getElementById('cfBoard'), colEl = document.getElementById('cfColBtns');
+  var elYou = document.getElementById('cfYou'), elCpu = document.getElementById('cfCpu'),
+      elTurn = document.getElementById('cfTurn'), elMsg = document.getElementById('cfMsg'),
+      elPause = document.getElementById('cfPause');
+  var COLS = 7, ROWS = 6;
+  var board, turn, over, paused, sel, youWins = 0, cpuWins = 0;
+
+  function idx(r,c){ return r*COLS + c; }
+  function dropRow(b,c){
+    for (var r=ROWS-1;r>=0;r--) if (!b[idx(r,c)]) return r;
+    return -1;
+  }
+  function winner(b){
+    var dirs = [[0,1],[1,0],[1,1],[1,-1]];
+    for (var r=0;r<ROWS;r++) for (var c=0;c<COLS;c++){
+      var v = b[idx(r,c)]; if (!v) continue;
+      for (var d=0;d<dirs.length;d++){
+        var dr = dirs[d][0], dc = dirs[d][1], n = 1, rr = r, cc = c;
+        while (n < 4){
+          rr += dr; cc += dc;
+          if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS || b[idx(rr,cc)] !== v) break;
+          n++;
+        }
+        if (n === 4) return v;
+      }
+    }
+    return null;
+  }
+  function full(b){ for (var c=0;c<COLS;c++) if (dropRow(b,c) >= 0) return false; return true; }
+  function render(){
+    colEl.innerHTML = '';
+    for (var c=0;c<COLS;c++){
+      (function(c){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cf-colbtn' + (c === sel ? ' sel' : '');
+        b.textContent = '▼';
+        b.setAttribute('aria-label','Drop in column ' + (c+1));
+        b.addEventListener('click', function(){ drop(c); });
+        colEl.appendChild(b);
+      })(c);
+    }
+    boardEl.innerHTML = '';
+    for (var r=0;r<ROWS;r++){
+      var row = document.createElement('div');
+      row.className = 'cf-row';
+      for (var c2=0;c2<COLS;c2++){
+        (function(r,c2){
+          var cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'cf-cell' + (board[idx(r,c2)] === 'Y' ? ' you' : board[idx(r,c2)] === 'C' ? ' cpu' : '') + (c2 === sel ? ' sel' : '');
+          cell.setAttribute('aria-label','Row ' + (r+1) + ', column ' + (c2+1) + (board[idx(r,c2)] ? ', ' + (board[idx(r,c2)] === 'Y' ? 'yours' : 'computer') : ', empty'));
+          cell.addEventListener('click', function(){ drop(c2); });
+          row.appendChild(cell);
+        })(r,c2);
+      }
+      boardEl.appendChild(row);
+    }
+  }
+  function sync(){
+    elYou.textContent = youWins; elCpu.textContent = cpuWins;
+    elTurn.textContent = over ? '—' : (turn === 'Y' ? 'You' : 'CPU');
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function tryDrop(b, c, who){
+    var r = dropRow(b, c);
+    if (r < 0) return false;
+    b[idx(r,c)] = who;
+    return true;
+  }
+  function endTurn(){
+    var w = winner(board);
+    if (w === 'Y'){ youWins++; elMsg.textContent = 'Four in a row — you win! Hit Restart for another game.'; over = true; }
+    else if (w === 'C'){ cpuWins++; elMsg.textContent = 'Computer got four in a row. Hit Restart for a rematch.'; over = true; }
+    else if (full(board)){ elMsg.textContent = 'Board full — it is a draw. Hit Restart.'; over = true; }
+    else { turn = 'Y'; elMsg.textContent = 'Your turn — drop a disc into a column.'; }
+    sync();
+  }
+  function cpuMove(){
+    if (over || paused) return;
+    var c;
+    for (c=0;c<COLS;c++){
+      var test = board.slice();
+      if (tryDrop(test, c, 'C') && winner(test) === 'C'){ board = test; render(); endTurn(); return; }
+    }
+    for (c=0;c<COLS;c++){
+      var test2 = board.slice();
+      if (tryDrop(test2, c, 'Y') && winner(test2) === 'Y'){ tryDrop(board, c, 'C'); render(); endTurn(); return; }
+    }
+    var pref = [3,2,4,1,5,0,6];
+    for (var p=0;p<pref.length;p++){ if (tryDrop(board, pref[p], 'C')){ render(); endTurn(); return; } }
+  }
+  function drop(c){
+    if (over || paused || turn !== 'Y') return;
+    if (!tryDrop(board, c, 'Y')){ elMsg.textContent = 'That column is full — pick another.'; return; }
+    render();
+    if (winner(board) || full(board)){ endTurn(); return; }
+    turn = 'C'; elMsg.textContent = 'Computer is thinking…'; sync();
+    setTimeout(function(){ if (!over && !paused) cpuMove(); }, 400);
+  }
+  function togglePause(){
+    if (over) return;
+    paused = !paused; sync();
+    elMsg.textContent = paused ? 'Paused — hit Resume to keep playing.' : 'Your turn — drop a disc into a column.';
+  }
+  function start(){
+    board = [];
+    for (var i=0;i<ROWS*COLS;i++) board.push('');
+    turn = 'Y'; over = false; paused = false; sel = 3;
+    render(); sync();
+    elMsg.textContent = 'Your turn — drop a disc into a column.';
+  }
+  elPause.addEventListener('click', togglePause);
+  document.getElementById('cfRestart').addEventListener('click', start);
+  start();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === 'ArrowLeft'){ sel = Math.max(0, sel-1); render(); return true; }
+      if (k === 'ArrowRight'){ sel = Math.min(COLS-1, sel+1); render(); return true; }
+      if (k === 'Enter' || k === ' ' || k === 'ArrowDown'){ drop(sel); return true; }
+      return false;
+    },
+    stop: function(){ paused = true; sync(); }
+  };
+})();
+
+/* ================= WHACK-A-MOLE ================= */
+var Whack = (function(){
+  var gridEl = document.getElementById('whackGrid');
+  var elScore = document.getElementById('whackScore'), elBest = document.getElementById('whackBest'),
+      elTime = document.getElementById('whackTime'), elMsg = document.getElementById('whackMsg'),
+      elStart = document.getElementById('whackStart'), elPause = document.getElementById('whackPause');
+  var GAME_LEN = 30;
+  var score, best = 0, timeLeft, mole, running, paused, moleTimer, tickTimer;
+
+  function render(){
+    gridEl.innerHTML = '';
+    for (var i=0;i<9;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'whack-hole' + (i === mole ? ' up' : '');
+        b.textContent = i === mole ? '🐹' : '';
+        b.setAttribute('aria-label','Hole ' + (i+1) + (i === mole ? ', mole up' : ''));
+        b.addEventListener('pointerdown', function(e){ e.preventDefault(); whack(i); });
+        gridEl.appendChild(b);
+      })(i);
+    }
+  }
+  function sync(){
+    elScore.textContent = score; elBest.textContent = best; elTime.textContent = timeLeft;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function clearTimers(){
+    if (moleTimer) clearTimeout(moleTimer); moleTimer = null;
+    if (tickTimer) clearInterval(tickTimer); tickTimer = null;
+  }
+  function moleLoop(){
+    if (!running || paused) return;
+    mole = Math.floor(Math.random()*9);
+    render();
+    moleTimer = setTimeout(function(){
+      mole = -1; render();
+      moleTimer = setTimeout(moleLoop, 250 + Math.random()*350);
+    }, 600 + Math.random()*450);
+  }
+  function startTick(){
+    if (tickTimer) clearInterval(tickTimer);
+    tickTimer = setInterval(function(){
+      if (paused) return;
+      timeLeft--;
+      elTime.textContent = timeLeft;
+      if (timeLeft <= 0) endGame();
+    }, 1000);
+  }
+  function whack(i){
+    if (!running || paused) return;
+    if (i === mole && mole >= 0){
+      score += 10;
+      if (score > best) best = score;
+      elMsg.textContent = '+10 — nice hit!';
+      mole = -1; render(); sync();
+    }
+  }
+  function endGame(){
+    running = false; clearTimers(); mole = -1; render();
+    elStart.style.display = ''; elStart.textContent = 'Play again';
+    elMsg.textContent = 'Time up! You scored ' + score + (score >= best && score > 0 ? ' — a new best!' : '.') + ' Hit Play again for another 30 seconds.';
+    sync();
+  }
+  function start(){
+    clearTimers();
+    score = 0; timeLeft = GAME_LEN; mole = -1; running = true; paused = false;
+    elStart.style.display = 'none';
+    elMsg.textContent = 'Whack the moles as fast as they pop up!';
+    render(); sync();
+    moleLoop();
+    startTick();
+  }
+  function togglePause(){
+    if (!running) return;
+    paused = !paused;
+    if (paused){ clearTimers(); elMsg.textContent = 'Paused — the clock is frozen.'; }
+    else { elMsg.textContent = 'Moles are back — keep whacking!'; moleLoop(); startTick(); }
+    sync();
+  }
+  elStart.addEventListener('click', start);
+  document.getElementById('whackRestart').addEventListener('click', start);
+  elPause.addEventListener('click', togglePause);
+  score = 0; timeLeft = GAME_LEN; mole = -1; running = false; paused = false;
+  render(); sync();
+  return {
+    key: function(k){
+      if (k === ' '){ if (!running) start(); return true; }
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k >= '1' && k <= '9'){ whack(parseInt(k, 10) - 1); return true; }
+      return false;
+    },
+    stop: function(){ if (running){ paused = true; clearTimers(); sync(); } }
+  };
+})();
+
+/* ================= SIMON SAYS ================= */
+var Simon = (function(){
+  var pads = document.querySelectorAll('[data-simon]');
+  var elRound = document.getElementById('simonRound'), elBest = document.getElementById('simonBest'),
+      elMsg = document.getElementById('simonMsg'), elStart = document.getElementById('simonStart'),
+      elPause = document.getElementById('simonPause');
+  var seq, inputIdx, running, paused, accepting, timers, best = 0;
+
+  function light(i, ms){
+    pads[i].classList.add('lit');
+    var t = setTimeout(function(){ pads[i].classList.remove('lit'); }, ms || 420);
+    timers.push(t);
+  }
+  function clearTimers(){
+    for (var i=0;i<timers.length;i++) clearTimeout(timers[i]);
+    timers = [];
+    for (var p=0;p<pads.length;p++) pads[p].classList.remove('lit');
+  }
+  function sync(){
+    elRound.textContent = seq.length || 1;
+    elBest.textContent = best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function playSeq(){
+    accepting = false;
+    elMsg.textContent = 'Watch carefully…';
+    sync();
+    for (var i=0;i<seq.length;i++){
+      (function(i){
+        timers.push(setTimeout(function(){ light(seq[i]); }, 650*i + 200));
+      })(i);
+    }
+    timers.push(setTimeout(function(){
+      if (!running || paused) return;
+      accepting = true; inputIdx = 0;
+      elMsg.textContent = 'Your turn — repeat the pattern.';
+    }, 650*seq.length + 200));
+  }
+  function nextRound(){
+    seq.push(Math.floor(Math.random()*4));
+    if (seq.length - 1 > best) best = seq.length - 1;
+    playSeq();
+  }
+  function press(i, byUser){
+    if (!running || paused || !accepting) return;
+    light(i);
+    if (!byUser) return;
+    if (seq[inputIdx] === i){
+      inputIdx++;
+      if (inputIdx === seq.length){
+        accepting = false;
+        elMsg.textContent = 'Round ' + seq.length + ' complete — one more step coming.';
+        timers.push(setTimeout(function(){ if (running && !paused) nextRound(); }, 800));
+      }
+    } else {
+      running = false; accepting = false; clearTimers();
+      elStart.style.display = ''; elStart.textContent = 'Play again';
+      elMsg.textContent = 'Wrong pad — you reached round ' + seq.length + (seq.length > 1 ? ', your best this visit is round ' + best + '.' : '.') + ' Hit Play again to retry.';
+      sync();
+    }
+  }
+  function start(){
+    clearTimers();
+    seq = []; inputIdx = 0; running = true; paused = false; accepting = false;
+    elStart.style.display = 'none';
+    seq.push(Math.floor(Math.random()*4));
+    playSeq();
+  }
+  function togglePause(){
+    if (!running) return;
+    if (!paused){
+      paused = true; accepting = false; clearTimers();
+      elMsg.textContent = 'Paused — hit Resume to restart the pattern.';
+    } else {
+      paused = false;
+      elMsg.textContent = 'Watch carefully…';
+      playSeq();
+    }
+    sync();
+  }
+  for (var p=0;p<pads.length;p++){
+    (function(p){
+      pads[p].addEventListener('pointerdown', function(e){ e.preventDefault(); press(p, true); });
+    })(p);
+  }
+  elStart.addEventListener('click', start);
+  document.getElementById('simonRestart').addEventListener('click', start);
+  elPause.addEventListener('click', togglePause);
+  seq = []; inputIdx = 0; running = false; paused = false; accepting = false; timers = [];
+  sync();
+  return {
+    key: function(k){
+      if (k === ' '){ if (!running) start(); return true; }
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      var map = { '1':0, '2':1, '3':2, '4':3, ArrowUp:0, ArrowLeft:1, ArrowDown:2, ArrowRight:3 };
+      if (map[k] !== undefined){ press(map[k], true); return true; }
+      return false;
+    },
+    stop: function(){ if (running){ paused = true; accepting = false; clearTimers(); sync(); } }
+  };
+})();
+
+/* ================= HANGMAN ================= */
+var Hangman = (function(){
+  var wordEl = document.getElementById('hangWord'), drawEl = document.getElementById('hangDraw'),
+      lettersEl = document.getElementById('hangLetters');
+  var elWins = document.getElementById('hangWins'), elWrong = document.getElementById('hangWrong'),
+      elMsg = document.getElementById('hangMsg'), elPause = document.getElementById('hangPause');
+  var WORDS = ['python','rocket','planet','guitar','banana','castle','puzzle','pirate','tiger','monkey','winter','bridge','garden','pencil','school','window','bottle','candle','market','forest','ocean','desert','island','cheese','snake','apple','bread','cloud','music','river'];
+  var STAGES = [
+    '  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========',
+    '  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========',
+    '  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========',
+    '  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========',
+    '  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========',
+    '  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========',
+    '  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n========='
+  ];
+  var word, guessed, wrong, over, paused, wins = 0;
+  var MAXWRONG = 6;
+
+  function render(){
+    var shown = '';
+    for (var i=0;i<word.length;i++){
+      shown += (paused ? '_' : (guessed[word[i]] ? word[i] : '_')) + ' ';
+    }
+    wordEl.textContent = shown;
+    drawEl.textContent = STAGES[wrong];
+    var btns = lettersEl.querySelectorAll('.tbtn');
+    for (var j=0;j<btns.length;j++){
+      var L = btns[j].getAttribute('data-hang');
+      btns[j].classList.toggle('used', !!guessed[L]);
+    }
+  }
+  function sync(){
+    elWins.textContent = wins;
+    elWrong.textContent = wrong + ' / ' + MAXWRONG;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function guess(L){
+    L = L.toLowerCase();
+    if (over || paused || guessed[L] || !/^[a-z]$/.test(L)) return;
+    guessed[L] = true;
+    if (word.indexOf(L) === -1){
+      wrong++;
+      if (wrong >= MAXWRONG){
+        over = true;
+        elMsg.textContent = 'Out of guesses — the word was "' + word + '". Hit New word to try another.';
+      } else {
+        elMsg.textContent = 'No "' + L.toUpperCase() + '" in the word — ' + (MAXWRONG - wrong) + (MAXWRONG - wrong === 1 ? ' wrong guess' : ' wrong guesses') + ' left.';
+      }
+    } else {
+      var done = true;
+      for (var i=0;i<word.length;i++) if (!guessed[word[i]]) done = false;
+      if (done){
+        over = true; wins++;
+        elMsg.textContent = 'You got it — "' + word + '"! Hit New word for another.';
+      } else {
+        elMsg.textContent = 'Good guess — "' + L.toUpperCase() + '" is in the word.';
+      }
+    }
+    sync(); render();
+  }
+  function togglePause(){
+    if (over) return;
+    paused = !paused; sync(); render();
+    elMsg.textContent = paused ? 'Paused — the word is hidden. Hit Resume to keep guessing.' : 'Guess the hidden word — type a letter or tap one below.';
+  }
+  function start(){
+    word = WORDS[Math.floor(Math.random()*WORDS.length)];
+    guessed = {}; wrong = 0; over = false; paused = false;
+    sync(); render();
+    elMsg.textContent = 'Guess the hidden word — type a letter or tap one below.';
+  }
+  var ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (var i=0;i<ABC.length;i++){
+    (function(L){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tbtn'; b.textContent = L;
+      b.setAttribute('data-hang', L.toLowerCase());
+      b.setAttribute('aria-label','Guess letter ' + L);
+      b.addEventListener('click', function(){ guess(L); });
+      lettersEl.appendChild(b);
+    })(ABC[i]);
+  }
+  elPause.addEventListener('click', togglePause);
+  document.getElementById('hangRestart').addEventListener('click', start);
+  start();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (/^[a-zA-Z]$/.test(k)){ guess(k); return true; }
+      return false;
+    },
+    stop: function(){ paused = true; sync(); render(); }
+  };
+})();
+
+
 stoppers.snake = Snake.stop;
 stoppers.tetris = Tetris.stop;
 stoppers.g2048 = G2048.stop;
@@ -2222,10 +2959,15 @@ stoppers.dino = Dino.stop;
 stoppers.minesweeper = Minesweeper.stop;
 stoppers.sudoku = Sudoku.stop;
 stoppers.pong = Pong.stop;
+stoppers.tictactoe = TicTacToe.stop;
+stoppers.connect4 = ConnectFour.stop;
+stoppers.whack = Whack.stop;
+stoppers.simon = Simon.stop;
+stoppers.hangman = Hangman.stop;
 starters.memory = function(){}; // memory board is always ready
 
 document.addEventListener('keydown', function(e){
-  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong };
+  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman };
   var g = games[active];
   if (!g) return;
   var tag = (e.target && e.target.tagName) || '';
