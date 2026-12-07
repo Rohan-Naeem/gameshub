@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman. No downloads, no sign-up. Works on phone and desktop." />
+<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors and Space Shooter. No downloads, no sign-up. Works on phone and desktop." />
 <link rel="icon" href="data:," />
 <title>HTML5 Games Hub — Play Snake, Tetris, 2048 & More Free Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -311,6 +311,48 @@
   .hang-letters .tbtn{width:44px;height:44px;font-size:.95rem}
   .hang-letters .tbtn.used{opacity:.3}
 
+  /* fruit catcher */
+  .catch-lives{font-size:1.1rem;letter-spacing:.15em}
+
+  /* word scramble */
+  .scramble-word{
+    font-family:"JetBrains Mono",monospace;font-size:clamp(1.4rem,6vw,2rem);
+    letter-spacing:.35em;color:var(--stage-ink);font-weight:700;text-align:center;
+  }
+  .scramble-guess{
+    font-family:"JetBrains Mono",monospace;font-size:clamp(1.1rem,4vw,1.4rem);
+    letter-spacing:.3em;color:var(--lime);font-weight:700;text-align:center;min-height:1.6em;
+  }
+  .scramble-hint{color:var(--ink-soft);text-align:center;margin:0}
+  .scramble-letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
+  .scramble-letters .tbtn{width:44px;height:44px;font-size:.95rem}
+  .scramble-letters .tbtn.used{opacity:.3}
+
+  /* sliding puzzle */
+  .slide-grid{display:grid;grid-template-columns:repeat(4,min(19vw,84px));gap:6px}
+  .slide-tile{
+    aspect-ratio:1;border-radius:10px;border:1px solid #333b47;background:var(--stage-2);
+    color:var(--stage-ink);font-size:clamp(1.3rem,5vw,1.7rem);font-weight:800;min-height:0;padding:0;
+    font-family:"JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center;
+  }
+  .slide-tile:not(.blank):hover{border-color:var(--lime)}
+  .slide-tile.blank{background:transparent;border-color:transparent}
+  .slide-grid.paused .slide-tile{color:transparent}
+
+  /* rock paper scissors */
+  .rps-choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .rps-btn{
+    width:min(26vw,110px);aspect-ratio:1;border-radius:16px;border:1px solid #333b47;
+    background:var(--stage-2);font-size:clamp(2rem,8vw,2.8rem);min-height:0;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .rps-btn.sel{box-shadow:inset 0 0 0 3px var(--lime)}
+  .rps-btn:disabled{opacity:.45}
+  .rps-result{font-size:1.15rem;font-weight:800;text-align:center;min-height:1.5em}
+
+  /* space shooter */
+  .shoot-lives{font-size:1.1rem;letter-spacing:.15em}
+
 
   section.block{margin:52px 0 0}
   section.block h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900;margin:0 0 10px;letter-spacing:-.01em}
@@ -352,9 +394,9 @@
 <header class="hero">
   <div class="wrap">
     <h1>Free HTML5 games, <span class="hl">ready to play</span> in your browser</h1>
-    <p class="lede">One hub, fifteen complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
+    <p class="lede">One hub, twenty complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors and Space Shooter. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
     <div class="hero-stats">
-      <div class="stat"><b>15</b><span>games live now</span></div>
+      <div class="stat"><b>20</b><span>games live now</span></div>
       <div class="stat"><b>0</b><span>downloads needed</span></div>
       <div class="stat"><b>100%</b><span>free, no sign-up</span></div>
       <div class="stat"><b class="mono">49,600</b><span>monthly searches for Snake keywords alone</span></div>
@@ -568,6 +610,72 @@
       </div>
     </article>
 
+
+    <article class="card" data-cat="arcade" data-game="catch">
+      <div class="card-art">
+        <span class="card-tag">Arcade</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g><path d="M22 62 h56 l-6 26 a6 6 0 0 1 -6 5 h-32 a6 6 0 0 1 -6 -5 z" fill="#b45309"/><rect x="18" y="56" width="64" height="8" rx="4" fill="#92400e"/><circle cx="38" cy="26" r="11" fill="#e11d48"/><path d="M38 15 Q44 6 52 8 Q46 14 42 16 Z" fill="#65a30d"/><circle cx="62" cy="34" r="10" fill="#f59e0b"/><circle cx="58" cy="18" r="9" fill="#a3e635"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Fruit Catcher</h3>
+        <p>Move the basket, catch the falling fruit and dodge the bombs. Three lives — how many can you catch before one slips past?</p>
+        <div class="card-meta"><span>Arcade</span><span>1 player</span><span>Arrows + touch</span></div>
+        <button class="play-btn" data-play="catch">Play Fruit Catcher</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle" data-game="scramble">
+      <div class="card-art">
+        <span class="card-tag">Word game</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle"><rect x="10" y="30" width="20" height="20" rx="5" fill="#2e4a1f"/><text x="20" y="45" fill="#eef1e6" font-size="13">S</text><rect x="33" y="30" width="20" height="20" rx="5" fill="#b45309"/><text x="43" y="45" fill="#fff" font-size="13">C</text><rect x="56" y="30" width="20" height="20" rx="5" fill="#be123c"/><text x="66" y="45" fill="#fff" font-size="13">R</text><rect x="10" y="55" width="20" height="20" rx="5" fill="#a3e635"/><text x="20" y="70" fill="#131702" font-size="13">A</text><rect x="33" y="55" width="20" height="20" rx="5" fill="#2563eb"/><text x="43" y="70" fill="#fff" font-size="13">M</text><rect x="56" y="55" width="20" height="20" rx="5" fill="#ca8a04"/><text x="66" y="70" fill="#fff" font-size="13">B</text></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Word Scramble</h3>
+        <p>Unscramble the jumbled letters before the hint runs out. Type your guess, or tap the letters — every solved word is +10.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Keyboard + touch</span></div>
+        <button class="play-btn" data-play="scramble">Play Word Scramble</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle classic" data-game="slide">
+      <div class="card-art">
+        <span class="card-tag">Puzzle</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle"><rect x="10" y="10" width="26" height="26" rx="5" fill="#2e4a1f"/><text x="23" y="28" fill="#eef1e6" font-size="13">1</text><rect x="38" y="10" width="26" height="26" rx="5" fill="#b45309"/><text x="51" y="28" fill="#fff" font-size="13">2</text><rect x="66" y="10" width="26" height="26" rx="5" fill="#be123c"/><text x="79" y="28" fill="#fff" font-size="13">3</text><rect x="10" y="38" width="26" height="26" rx="5" fill="#a3e635"/><text x="23" y="56" fill="#131702" font-size="13">4</text><rect x="38" y="38" width="26" height="26" rx="5" fill="#2563eb"/><text x="51" y="56" fill="#fff" font-size="13">5</text><rect x="66" y="38" width="26" height="26" rx="5" fill="#ca8a04"/><text x="79" y="56" fill="#fff" font-size="13">6</text><rect x="10" y="66" width="26" height="26" rx="5" fill="#232933"/><text x="23" y="84" fill="#eef1e6" font-size="13">7</text><rect x="38" y="66" width="26" height="26" rx="5" fill="#16a34a"/><text x="51" y="84" fill="#fff" font-size="13">8</text><rect x="66" y="66" width="26" height="26" rx="5" fill="#101318" stroke="#333b47"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Sliding Puzzle</h3>
+        <p>The classic 15-puzzle — slide the numbered tiles into order, 1 to 15. Fewest moves wins, and the timer is ticking.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Arrows + tap</span></div>
+        <button class="play-btn" data-play="slide">Play Sliding Puzzle</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="classic" data-game="rps">
+      <div class="card-art">
+        <span class="card-tag">Classic</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g font-size="30" text-anchor="middle"><text x="22" y="62">✊</text><text x="50" y="62">✋</text><text x="78" y="62">✌️</text></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Rock Paper Scissors</h3>
+        <p>The playground classic against the computer — rock crushes scissors, scissors cut paper, paper covers rock. First to 5 wins the match.</p>
+        <div class="card-meta"><span>Classic</span><span>1 player</span><span>Tap / keys 1–3</span></div>
+        <button class="play-btn" data-play="rps">Play Rock Paper Scissors</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="arcade" data-game="shooter">
+      <div class="card-art">
+        <span class="card-tag">Arcade</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g><path d="M50 12 L62 44 L74 58 L58 54 L50 78 L42 54 L26 58 L38 44 Z" fill="#a3e635"/><circle cx="50" cy="44" r="6" fill="#101318"/><circle cx="30" cy="22" r="5" fill="#fb7185"/><circle cx="72" cy="18" r="4" fill="#22d3ee"/><circle cx="82" cy="40" r="3" fill="#fbbf24"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Space Shooter</h3>
+        <p>Pilot your ship, blast the falling asteroids and don't let one hit you. Three lives — every 10 hits the asteroids get faster.</p>
+        <div class="card-meta"><span>Arcade</span><span>1 player</span><span>Arrows + Space</span></div>
+        <button class="play-btn" data-play="shooter">Play Space Shooter</button>
+      </div>
+    </article>
+
   </div>
 
   <!-- ============ PLAYER STAGE ============ -->
@@ -593,6 +701,11 @@
         <button class="stage-tab" role="tab" data-play="whack" aria-selected="false">Whack-a-Mole</button>
         <button class="stage-tab" role="tab" data-play="simon" aria-selected="false">Simon Says</button>
         <button class="stage-tab" role="tab" data-play="hangman" aria-selected="false">Hangman</button>
+        <button class="stage-tab" role="tab" data-play="catch" aria-selected="false">Fruit Catcher</button>
+        <button class="stage-tab" role="tab" data-play="scramble" aria-selected="false">Word Scramble</button>
+        <button class="stage-tab" role="tab" data-play="slide" aria-selected="false">Sliding Puzzle</button>
+        <button class="stage-tab" role="tab" data-play="rps" aria-selected="false">Rock Paper Scissors</button>
+        <button class="stage-tab" role="tab" data-play="shooter" aria-selected="false">Space Shooter</button>
       </div>
     </div>
 
@@ -918,6 +1031,116 @@
       </div>
 
 
+      <!-- FRUIT CATCHER -->
+      <div class="game-pane" id="pane-catch">
+        <div class="hud">
+          <div class="score-box"><small>Score</small><b id="catchScore">0</b></div>
+          <div class="score-box"><small>Best</small><b id="catchBest">0</b></div>
+          <div class="score-box"><small>Lives</small><b class="catch-lives" id="catchLives">♥♥♥</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="catchPause">Pause</button>
+          <button class="stage-btn primary" id="catchRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <canvas class="game-canvas" id="catchCanvas" width="400" height="400" aria-label="Fruit Catcher board"></canvas>
+          <div class="game-msg" id="catchMsg">Press Start — catch the fruit, dodge the bombs.</div>
+          <button class="stage-btn primary" id="catchStart" style="min-width:180px">Start game</button>
+          <div class="touch-controls">
+            <button class="tbtn" data-catch="left" aria-label="Move left">◀</button>
+            <button class="tbtn" data-catch="right" aria-label="Move right">▶</button>
+          </div>
+          <p class="howto"><b>How to play:</b> move the basket with <kbd>←</kbd><kbd>→</kbd> or drag on the board. Fruit is +10, a bomb costs a life, a missed fruit costs a life too. You have 3 lives and the fruit falls faster as you score. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- WORD SCRAMBLE -->
+      <div class="game-pane" id="pane-scramble">
+        <div class="hud">
+          <div class="score-box"><small>Score</small><b id="scrScore">0</b></div>
+          <div class="score-box"><small>Best</small><b id="scrBest">0</b></div>
+          <div class="score-box"><small>Solved</small><b id="scrSolved">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="scrPause">Pause</button>
+          <button class="stage-btn primary" id="scrRestart">New word</button>
+        </div>
+        <div class="play-area">
+          <div class="scramble-word" id="scrWord" aria-label="Scrambled word"></div>
+          <p class="scramble-hint" id="scrHint"></p>
+          <div class="scramble-guess" id="scrGuess" aria-label="Your guess"></div>
+          <div class="game-msg" id="scrMsg">Type your guess, then press Enter — or tap the letters.</div>
+          <div class="scramble-letters" id="scrLetters" role="group" aria-label="Letter buttons"></div>
+          <div class="touch-controls">
+            <button class="tbtn wide" id="scrEnter" aria-label="Submit guess">Enter ↵</button>
+            <button class="tbtn wide" id="scrSkip" aria-label="Skip this word">Skip ↷</button>
+          </div>
+          <p class="howto"><b>How to play:</b> unscramble the letters to make the word the hint describes. Type with your keyboard (<kbd>A</kbd>–<kbd>Z</kbd>), <kbd>Backspace</kbd> deletes, <kbd>Enter</kbd> checks your guess. Each solved word is +10. <kbd>P</kbd> pauses and hides the word.</p>
+        </div>
+      </div>
+
+      <!-- SLIDING PUZZLE -->
+      <div class="game-pane" id="pane-slide">
+        <div class="hud">
+          <div class="score-box"><small>Moves</small><b id="slideMoves">0</b></div>
+          <div class="score-box"><small>Time</small><b id="slideTime">0:00</b></div>
+          <div class="score-box"><small>Best moves</small><b id="slideBest">—</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="slidePause">Pause</button>
+          <button class="stage-btn primary" id="slideRestart">Shuffle</button>
+        </div>
+        <div class="play-area">
+          <div class="slide-grid" id="slideGrid" aria-label="Sliding puzzle board"></div>
+          <div class="game-msg" id="slideMsg">Tap a tile next to the empty square to slide it — or use the arrow keys.</div>
+          <button class="stage-btn primary" id="slideStart" style="min-width:180px">Start game</button>
+          <p class="howto"><b>How to play:</b> slide the tiles into order, 1 to 15, with the empty square last. Tap a tile beside the gap, or press an arrow key to slide a tile into it. Fewest moves wins. <kbd>P</kbd> pauses and hides the tiles.</p>
+        </div>
+      </div>
+
+      <!-- ROCK PAPER SCISSORS -->
+      <div class="game-pane" id="pane-rps">
+        <div class="hud">
+          <div class="score-box"><small>You</small><b id="rpsYou">0</b></div>
+          <div class="score-box"><small>Computer</small><b id="rpsCpu">0</b></div>
+          <div class="score-box"><small>Matches won</small><b id="rpsWins">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="rpsPause">Pause</button>
+          <button class="stage-btn primary" id="rpsRestart">New match</button>
+        </div>
+        <div class="play-area">
+          <div class="rps-choices">
+            <button class="rps-btn" type="button" data-rps="rock" aria-label="Rock">✊</button>
+            <button class="rps-btn" type="button" data-rps="paper" aria-label="Paper">✋</button>
+            <button class="rps-btn" type="button" data-rps="scissors" aria-label="Scissors">✌️</button>
+          </div>
+          <div class="rps-result" id="rpsResult">First to 5 wins the match.</div>
+          <div class="game-msg" id="rpsMsg">Pick rock, paper or scissors — or press 1, 2 or 3.</div>
+          <p class="howto"><b>How to play:</b> rock crushes scissors, scissors cut paper, paper covers rock. Tap a choice or press <kbd>1</kbd> rock, <kbd>2</kbd> paper, <kbd>3</kbd> scissors. First to 5 takes the match. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- SPACE SHOOTER -->
+      <div class="game-pane" id="pane-shooter">
+        <div class="hud">
+          <div class="score-box"><small>Score</small><b id="shootScore">0</b></div>
+          <div class="score-box"><small>Best</small><b id="shootBest">0</b></div>
+          <div class="score-box"><small>Lives</small><b class="shoot-lives" id="shootLives">♥♥♥</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="shootPause">Pause</button>
+          <button class="stage-btn primary" id="shootRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <canvas class="game-canvas" id="shootCanvas" width="400" height="400" aria-label="Space Shooter board"></canvas>
+          <div class="game-msg" id="shootMsg">Press Start — blast the asteroids before they hit you.</div>
+          <button class="stage-btn primary" id="shootStart" style="min-width:180px">Start game</button>
+          <div class="touch-controls">
+            <button class="tbtn" data-shoot="left" aria-label="Move left">◀</button>
+            <button class="tbtn" data-shoot="fire" aria-label="Fire">● FIRE</button>
+            <button class="tbtn" data-shoot="right" aria-label="Move right">▶</button>
+          </div>
+          <p class="howto"><b>How to play:</b> steer with <kbd>←</kbd><kbd>→</kbd> and shoot with <kbd>Space</kbd> (or the on-screen buttons). Each asteroid you blast is +10; one that hits your ship costs a life. You have 3 lives, and every 10 hits the asteroids fall faster. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+
   </section>
 
   <!-- ============ KEYWORD RESEARCH ============ -->
@@ -945,7 +1168,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
+    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors and Space Shooter checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors and Space Shooter were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -958,7 +1181,7 @@
       </details>
       <details>
         <summary>Do the games work on a phone?</summary>
-        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, and Flappy Bird is a single tap. On desktop, the keyboard controls are listed under each game.</p>
+        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, Flappy Bird is a single tap, Fruit Catcher and Space Shooter use arrow keys or on-screen buttons, Word Scramble is type-the-letters, Sliding Puzzle is tap-a-tile, and Rock Paper Scissors is tap-a-choice. On desktop, the keyboard controls are listed under each game.</p>
       </details>
       <details>
         <summary>Which game should I start with?</summary>
@@ -966,7 +1189,7 @@
       </details>
       <details>
         <summary>Are more games coming?</summary>
-        <p>Yes — the hub grows in daily batches of five. The latest batch added Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says and Hangman alongside the first ten games. New games get added to this same hub rather than split across separate sites.</p>
+        <p>Yes — the hub grows in daily batches of five. The latest batch added Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors and Space Shooter alongside the first fifteen games. New games get added to this same hub rather than split across separate sites.</p>
       </details>
       <details>
         <summary>Do my high scores get saved?</summary>
@@ -980,7 +1203,7 @@
 <footer>
   <div class="wrap">
     <span><strong>HTML5 Games Hub</strong> — free browser games, no downloads.</span>
-    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman</span>
+    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman · Fruit Catcher · Word Scramble · Sliding Puzzle · Rock Paper Scissors · Space Shooter</span>
   </div>
 </footer>
 
@@ -1005,7 +1228,12 @@ var GAMES = {
   connect4:{ title:'Now playing: Connect Four', sub:'Line up four discs before the computer does.' },
   whack:  { title:'Now playing: Whack-a-Mole', sub:'Whack the moles as fast as they pop up.' },
   simon:  { title:'Now playing: Simon Says',  sub:'Watch the pattern, then repeat it.' },
-  hangman:{ title:'Now playing: Hangman',      sub:'Guess the hidden word before the drawing is done.' }
+  hangman:{ title:'Now playing: Hangman',      sub:'Guess the hidden word before the drawing is done.' },
+  catch:  { title:'Now playing: Fruit Catcher', sub:'Catch the fruit, dodge the bombs.' },
+  scramble:{ title:'Now playing: Word Scramble', sub:'Unscramble the letters to find the word.' },
+  slide:  { title:'Now playing: Sliding Puzzle', sub:'Slide the tiles into order, 1 to 15.' },
+  rps:    { title:'Now playing: Rock Paper Scissors', sub:'First to 5 wins the match.' },
+  shooter:{ title:'Now playing: Space Shooter', sub:'Blast the asteroids before they hit you.' }
 };
 var active = 'snake';
 var stoppers = {}; // name -> fn that halts loops
@@ -2949,6 +3177,586 @@ var Hangman = (function(){
 })();
 
 
+
+/* ================= FRUIT CATCHER ================= */
+var Catcher = (function(){
+  var cv = document.getElementById('catchCanvas'), ctx = cv.getContext('2d');
+  var W = 400, H = 400, BW = 76, BH = 16;
+  var elScore = document.getElementById('catchScore'), elBest = document.getElementById('catchBest'),
+      elLives = document.getElementById('catchLives'), elMsg = document.getElementById('catchMsg'),
+      elStart = document.getElementById('catchStart'), elPause = document.getElementById('catchPause');
+  var FRUITS = ['🍎','🍊','🍇','🍓','🍒','🍌','🍑'];
+  var basketX, items, score, best = 0, lives, running, paused, timer, spawnT, dir;
+  function hearts(n){ var s = ''; for (var i=0;i<3;i++) s += (i < n ? '♥' : '♡'); return s; }
+  function sync(){
+    elScore.textContent = score; elBest.textContent = best; elLives.textContent = hearts(lives);
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#101318'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#232933'; ctx.lineWidth = 1;
+    for (var g=0; g<W; g+=40){ ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, H); ctx.stroke(); }
+    var i, it;
+    for (i=0;i<items.length;i++){
+      it = items[i];
+      ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(it.ch, it.x, it.y);
+    }
+    ctx.fillStyle = '#b45309';
+    ctx.fillRect(basketX, H - 26, BW, BH);
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(basketX - 4, H - 32, BW + 8, 7);
+    if (!running && !paused){
+      ctx.fillStyle = '#b9c0ca'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Catch the fruit, dodge the bombs.', W/2, H/2);
+    }
+  }
+  function spawn(){
+    var bomb = Math.random() < 0.16;
+    items.push({
+      x: 24 + Math.random() * (W - 48),
+      y: -20,
+      v: 1.6 + Math.random() * 1.4 + score * 0.02,
+      ch: bomb ? '💣' : FRUITS[Math.floor(Math.random() * FRUITS.length)],
+      bomb: bomb
+    });
+  }
+  function loseLife(why){
+    lives--;
+    elMsg.textContent = why;
+    sync();
+    if (lives <= 0) endGame();
+  }
+  function endGame(){
+    running = false;
+    if (timer) clearInterval(timer); timer = null;
+    elStart.style.display = ''; elStart.textContent = 'Play again';
+    elMsg.textContent = 'Game over! You caught enough for ' + score + ' points' + (score >= best && score > 0 ? ' — a new best!' : '.') + ' Hit Play again.';
+    draw(); sync();
+  }
+  function tick(){
+    if (!running || paused) return;
+    basketX += dir * 7;
+    if (basketX < 0) basketX = 0;
+    if (basketX > W - BW) basketX = W - BW;
+    spawnT++;
+    if (spawnT >= 34){ spawnT = 0; spawn(); }
+    var i, it;
+    for (i = items.length - 1; i >= 0; i--){
+      it = items[i];
+      it.y += it.v;
+      var inBasket = it.y > H - 34 && it.y < H - 8 && it.x > basketX - 4 && it.x < basketX + BW + 4;
+      if (inBasket){
+        items.splice(i, 1);
+        if (it.bomb){ loseLife('Boom — a bomb cost you a life!'); }
+        else {
+          score += 10;
+          if (score > best) best = score;
+          elMsg.textContent = '+10 — nice catch!';
+        }
+      } else if (it.y > H + 20){
+        items.splice(i, 1);
+        if (!it.bomb) loseLife('A fruit slipped past — one life lost.');
+      }
+      if (!running) return;
+    }
+    draw(); sync();
+  }
+  function start(){
+    items = []; score = 0; lives = 3; running = true; paused = false; spawnT = 0; dir = 0;
+    basketX = (W - BW) / 2;
+    elStart.style.display = 'none';
+    elMsg.textContent = 'Catch the fruit, dodge the bombs!';
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 30);
+    draw(); sync();
+  }
+  function togglePause(){
+    if (!running) return;
+    paused = !paused;
+    elMsg.textContent = paused ? 'Paused — the fruit is frozen.' : 'Back to catching!';
+    draw(); sync();
+  }
+  function move(d){ dir = d; if (!running) return; }
+  elStart.addEventListener('click', start);
+  document.getElementById('catchRestart').addEventListener('click', start);
+  elPause.addEventListener('click', togglePause);
+  var cbtns = document.querySelectorAll('[data-catch]');
+  for (var b=0;b<cbtns.length;b++){
+    (function(btn){
+      var d = btn.getAttribute('data-catch') === 'left' ? -1 : 1;
+      btn.addEventListener('pointerdown', function(e){ e.preventDefault(); move(d); });
+      btn.addEventListener('pointerup', function(){ dir = 0; });
+      btn.addEventListener('pointerleave', function(){ dir = 0; });
+    })(cbtns[b]);
+  }
+  cv.addEventListener('pointermove', function(e){
+    if (!running || paused) return;
+    var r = cv.getBoundingClientRect();
+    basketX = ((e.clientX - r.left) / r.width) * W - BW / 2;
+    if (basketX < 0) basketX = 0;
+    if (basketX > W - BW) basketX = W - BW;
+    draw();
+  });
+  basketX = (W - BW) / 2; items = []; score = 0; lives = 3; running = false; paused = false; timer = null; spawnT = 0; dir = 0;
+  draw(); sync();
+  return {
+    key: function(k){
+      if (k === ' '){ if (!running) start(); return true; }
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ move(-1); setTimeout(function(){ dir = 0; }, 120); return true; }
+      if (k === 'ArrowRight' || k === 'd' || k === 'D'){ move(1); setTimeout(function(){ dir = 0; }, 120); return true; }
+      return false;
+    },
+    stop: function(){ if (running){ paused = true; dir = 0; draw(); sync(); } }
+  };
+})();
+
+/* ================= WORD SCRAMBLE ================= */
+var Scramble = (function(){
+  var WORDS = [
+    ['APPLE', 'A fruit that keeps the doctor away'],
+    ['BANANA', 'A yellow fruit monkeys love'],
+    ['GUITAR', 'A six-string instrument'],
+    ['PLANET', 'Earth is one of these'],
+    ['ROCKET', 'It blasts off into space'],
+    ['PUZZLE', 'A game you solve piece by piece'],
+    ['GARDEN', 'Where flowers and vegetables grow'],
+    ['BRIDGE', 'It spans a river so you can cross'],
+    ['CASTLE', 'A king lives in one of these'],
+    ['MONKEY', 'It swings through the trees'],
+    ['TIGER', 'A big striped cat'],
+    ['WINTER', 'The coldest season of the year'],
+    ['COOKIE', 'A sweet baked treat with chips'],
+    ['OCEAN', 'A huge body of salt water'],
+    ['SCHOOL', 'Where children go to learn'],
+    ['DRAGON', 'A fire-breathing creature from stories'],
+    ['PIRATE', 'Sails the seas looking for treasure'],
+    ['RAINBOW', 'Colours arcing across the sky after rain'],
+    ['VOLCANO', 'A mountain that can erupt with lava'],
+    ['BICYCLE', 'Two wheels, pedals and handlebars']
+  ];
+  var elWord = document.getElementById('scrWord'), elHint = document.getElementById('scrHint'),
+      elGuess = document.getElementById('scrGuess'), elMsg = document.getElementById('scrMsg'),
+      elScore = document.getElementById('scrScore'), elBest = document.getElementById('scrBest'),
+      elSolved = document.getElementById('scrSolved'), elLetters = document.getElementById('scrLetters'),
+      elPause = document.getElementById('scrPause');
+  var word, scrambled, guess, score, best = 0, solved, paused, used = [];
+  function shuffle(s){
+    var a = s.split('');
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    var out = a.join('');
+    return (out === s && s.length > 1) ? shuffle(s) : out;
+  }
+  function render(){
+    elWord.textContent = paused ? '• '.repeat(word.length).trim() : scrambled.split('').join(' ');
+    elGuess.textContent = guess.split('').join(' ') || '—';
+    elLetters.innerHTML = '';
+    var letters = scrambled.split('');
+    for (var i=0;i<letters.length;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tbtn' + (used[i] ? ' used' : '');
+        b.textContent = letters[i];
+        b.setAttribute('aria-label', 'Letter ' + letters[i]);
+        b.addEventListener('click', function(){
+          if (paused || used[i]) return;
+          used[i] = true; guess += letters[i]; render();
+        });
+        elLetters.appendChild(b);
+      })(i);
+    }
+  }
+  function sync(){
+    elScore.textContent = score; elBest.textContent = best; elSolved.textContent = solved;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function newWord(){
+    var w = WORDS[Math.floor(Math.random() * WORDS.length)];
+    word = w[0]; scrambled = shuffle(word); guess = ''; used = [];
+    elHint.textContent = 'Hint: ' + w[1];
+    elMsg.textContent = 'Unscramble the letters — ' + word.length + ' letters.';
+    render();
+  }
+  function check(){
+    if (paused || !guess) return;
+    if (guess === word){
+      score += 10; solved++;
+      if (score > best) best = score;
+      elMsg.textContent = 'Correct! ' + word + ' — +10 points.';
+      sync(); newWord();
+    } else {
+      elMsg.textContent = '"' + guess + '" is not it — try again.';
+      guess = ''; used = []; render();
+    }
+  }
+  function togglePause(){
+    paused = !paused;
+    elMsg.textContent = paused ? 'Paused — the word is hidden.' : 'Unscramble the letters!';
+    render(); sync();
+  }
+  document.getElementById('scrEnter').addEventListener('click', check);
+  document.getElementById('scrSkip').addEventListener('click', function(){ if (!paused){ elMsg.textContent = 'Skipped — the word was ' + word + '.'; newWord(); } });
+  document.getElementById('scrRestart').addEventListener('click', function(){ paused = false; newWord(); sync(); });
+  elPause.addEventListener('click', togglePause);
+  score = 0; solved = 0; paused = false;
+  newWord(); sync();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (paused) return false;
+      if (/^[a-zA-Z]$/.test(k)){
+        if (guess.length < word.length){ guess += k.toUpperCase(); render(); }
+        return true;
+      }
+      if (k === 'Backspace'){ guess = guess.slice(0, -1); render(); return true; }
+      if (k === 'Enter'){ check(); return true; }
+      return false;
+    },
+    stop: function(){ if (!paused){ paused = true; render(); sync(); } }
+  };
+})();
+
+/* ================= SLIDING PUZZLE ================= */
+var Slide = (function(){
+  var gridEl = document.getElementById('slideGrid');
+  var elMoves = document.getElementById('slideMoves'), elTime = document.getElementById('slideTime'),
+      elBest = document.getElementById('slideBest'), elMsg = document.getElementById('slideMsg'),
+      elStart = document.getElementById('slideStart'), elPause = document.getElementById('slidePause');
+  var tiles, blank, moves, seconds, best = null, running, paused, timer;
+  function fmt(s){ return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function render(){
+    gridEl.classList.toggle('paused', paused);
+    gridEl.innerHTML = '';
+    for (var i=0;i<16;i++){
+      (function(i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slide-tile' + (tiles[i] === 0 ? ' blank' : '');
+        b.textContent = tiles[i] === 0 ? '' : tiles[i];
+        b.setAttribute('aria-label', tiles[i] === 0 ? 'Empty square' : 'Tile ' + tiles[i]);
+        b.addEventListener('click', function(){ tryMove(i); });
+        gridEl.appendChild(b);
+      })(i);
+    }
+  }
+  function sync(){
+    elMoves.textContent = moves; elTime.textContent = fmt(seconds);
+    elBest.textContent = best === null ? '—' : best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function solved(){
+    for (var i=0;i<15;i++) if (tiles[i] !== i + 1) return false;
+    return tiles[15] === 0;
+  }
+  function neighbours(i){
+    var r = Math.floor(i / 4), c = i % 4, out = [];
+    if (r > 0) out.push(i - 4);
+    if (r < 3) out.push(i + 4);
+    if (c > 0) out.push(i - 1);
+    if (c < 3) out.push(i + 1);
+    return out;
+  }
+  function doMove(i){
+    var t = tiles[i]; tiles[i] = 0; tiles[blank] = t; blank = i; moves++;
+  }
+  function tryMove(i){
+    if (!running || paused) return;
+    if (neighbours(i).indexOf(blank) === -1) return;
+    doMove(i);
+    render(); sync();
+    if (solved()) win();
+  }
+  function moveBlank(dr, dc){
+    if (!running || paused) return;
+    var r = Math.floor(blank / 4), c = blank % 4;
+    var nr = r + dr, nc = c + dc;
+    if (nr < 0 || nr > 3 || nc < 0 || nc > 3) return;
+    tryMove(nr * 4 + nc);
+  }
+  function win(){
+    running = false;
+    if (timer) clearInterval(timer); timer = null;
+    if (best === null || moves < best) best = moves;
+    elStart.style.display = ''; elStart.textContent = 'Play again';
+    elMsg.textContent = 'Solved in ' + moves + ' moves and ' + fmt(seconds) + ' — ' + (moves === best ? 'your best yet!' : 'can you beat ' + best + ' moves?');
+    sync();
+  }
+  function shuffle(){
+    tiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0]; blank = 15;
+    var last = -1;
+    for (var n=0;n<120;n++){
+      var opts = neighbours(blank).filter(function(x){ return x !== last; });
+      var pick = opts[Math.floor(Math.random() * opts.length)];
+      last = blank; doMove(pick);
+    }
+    moves = 0;
+  }
+  function start(){
+    shuffle();
+    seconds = 0; running = true; paused = false;
+    elStart.style.display = 'none';
+    elMsg.textContent = 'Slide the tiles into order, 1 to 15.';
+    if (timer) clearInterval(timer);
+    timer = setInterval(function(){ if (!paused){ seconds++; elTime.textContent = fmt(seconds); } }, 1000);
+    render(); sync();
+  }
+  function togglePause(){
+    if (!running) return;
+    paused = !paused;
+    elMsg.textContent = paused ? 'Paused — the tiles are hidden.' : 'Slide the tiles into order, 1 to 15.';
+    render(); sync();
+  }
+  elStart.addEventListener('click', start);
+  document.getElementById('slideRestart').addEventListener('click', start);
+  elPause.addEventListener('click', togglePause);
+  tiles = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0]; blank = 15;
+  moves = 0; seconds = 0; running = false; paused = false; timer = null;
+  render(); sync();
+  return {
+    key: function(k){
+      if (k === ' '){ if (!running) start(); return true; }
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === 'ArrowUp'){ moveBlank(-1, 0); return true; }
+      if (k === 'ArrowDown'){ moveBlank(1, 0); return true; }
+      if (k === 'ArrowLeft'){ moveBlank(0, -1); return true; }
+      if (k === 'ArrowRight'){ moveBlank(0, 1); return true; }
+      return false;
+    },
+    stop: function(){ if (running){ paused = true; render(); sync(); } }
+  };
+})();
+
+/* ================= ROCK PAPER SCISSORS ================= */
+var RPS = (function(){
+  var CHOICES = ['rock', 'paper', 'scissors'];
+  var EMOJI = { rock: '✊', paper: '✋', scissors: '✌️' };
+  var BEATS = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
+  var elYou = document.getElementById('rpsYou'), elCpu = document.getElementById('rpsCpu'),
+      elWins = document.getElementById('rpsWins'), elResult = document.getElementById('rpsResult'),
+      elMsg = document.getElementById('rpsMsg'), elPause = document.getElementById('rpsPause');
+  var you, cpu, wins, paused;
+  var btns = document.querySelectorAll('[data-rps]');
+  function sync(){
+    elYou.textContent = you; elCpu.textContent = cpu; elWins.textContent = wins;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    for (var i=0;i<btns.length;i++) btns[i].disabled = paused;
+  }
+  function play(choice){
+    if (paused) return;
+    var cpuChoice = CHOICES[Math.floor(Math.random() * 3)];
+    var msg;
+    if (choice === cpuChoice){
+      msg = 'Draw — you both picked ' + choice + '.';
+    } else if (BEATS[choice] === cpuChoice){
+      you++;
+      msg = 'You win the round! ' + EMOJI[choice] + ' beats ' + EMOJI[cpuChoice] + '.';
+    } else {
+      cpu++;
+      msg = 'Computer takes the round — ' + EMOJI[cpuChoice] + ' beats ' + EMOJI[choice] + '.';
+    }
+    elResult.textContent = 'You: ' + EMOJI[choice] + '  vs  Computer: ' + EMOJI[cpuChoice];
+    elMsg.textContent = msg;
+    for (var i=0;i<btns.length;i++) btns[i].classList.toggle('sel', btns[i].getAttribute('data-rps') === choice);
+    if (you >= 5 || cpu >= 5){
+      if (you >= 5){ wins++; elMsg.textContent = 'Match won! You took it ' + you + '–' + cpu + '. New match — first to 5.'; }
+      else { elMsg.textContent = 'Computer wins the match ' + cpu + '–' + you + '. New match — first to 5.'; }
+      you = 0; cpu = 0;
+      setTimeout(function(){ for (var j=0;j<btns.length;j++) btns[j].classList.remove('sel'); }, 1500);
+    }
+    sync();
+  }
+  function reset(){
+    you = 0; cpu = 0; paused = false;
+    elResult.textContent = 'First to 5 wins the match.';
+    elMsg.textContent = 'Pick rock, paper or scissors — or press 1, 2 or 3.';
+    for (var i=0;i<btns.length;i++) btns[i].classList.remove('sel');
+    sync();
+  }
+  function togglePause(){
+    paused = !paused;
+    elMsg.textContent = paused ? 'Paused — pick nothing for now.' : 'Pick rock, paper or scissors.';
+    sync();
+  }
+  for (var b=0;b<btns.length;b++){
+    (function(btn){
+      btn.addEventListener('click', function(){ play(btn.getAttribute('data-rps')); });
+    })(btns[b]);
+  }
+  document.getElementById('rpsRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  you = 0; cpu = 0; wins = 0; paused = false;
+  sync();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === '1' || k === 'r' || k === 'R'){ play('rock'); return true; }
+      if (k === '2' || k === 'a' || k === 'A'){ play('paper'); return true; }
+      if (k === '3' || k === 's' || k === 'S'){ play('scissors'); return true; }
+      return false;
+    },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= SPACE SHOOTER ================= */
+var Shooter = (function(){
+  var cv = document.getElementById('shootCanvas'), ctx = cv.getContext('2d');
+  var W = 400, H = 400;
+  var elScore = document.getElementById('shootScore'), elBest = document.getElementById('shootBest'),
+      elLives = document.getElementById('shootLives'), elMsg = document.getElementById('shootMsg'),
+      elStart = document.getElementById('shootStart'), elPause = document.getElementById('shootPause');
+  var shipX, bullets, rocks, score, best = 0, lives, hits, running, paused, timer, dir, spawnT;
+  function hearts(n){ var s = ''; for (var i=0;i<3;i++) s += (i < n ? '♥' : '♡'); return s; }
+  function sync(){
+    elScore.textContent = score; elBest.textContent = best; elLives.textContent = hearts(lives);
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#101318'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#eef1e6';
+    for (var s=0;s<24;s++){ ctx.fillRect((s * 67) % W, (s * 113) % H, 2, 2); }
+    var i;
+    for (i=0;i<rocks.length;i++){
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath(); ctx.arc(rocks[i].x, rocks[i].y, rocks[i].r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7f1d2e';
+      ctx.beginPath(); ctx.arc(rocks[i].x - rocks[i].r * 0.3, rocks[i].y - rocks[i].r * 0.3, rocks[i].r * 0.35, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#fbbf24';
+    for (i=0;i<bullets.length;i++){ ctx.fillRect(bullets[i].x - 2, bullets[i].y, 4, 12); }
+    ctx.fillStyle = '#a3e635';
+    ctx.beginPath();
+    ctx.moveTo(shipX, H - 46); ctx.lineTo(shipX + 16, H - 14); ctx.lineTo(shipX + 26, H - 8);
+    ctx.lineTo(shipX + 10, H - 8); ctx.lineTo(shipX, H - 22); ctx.lineTo(shipX - 10, H - 8);
+    ctx.lineTo(shipX - 26, H - 8); ctx.lineTo(shipX - 16, H - 14); ctx.closePath(); ctx.fill();
+    if (!running && !paused){
+      ctx.fillStyle = '#b9c0ca'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Blast the asteroids before they hit you.', W/2, H/2);
+    }
+  }
+  function spawnRock(){
+    rocks.push({
+      x: 20 + Math.random() * (W - 40),
+      y: -20,
+      r: 12 + Math.random() * 10,
+      v: 1.4 + Math.random() * 1.2 + hits * 0.06
+    });
+  }
+  function fire(){
+    if (!running || paused) return;
+    if (bullets.length < 6) bullets.push({ x: shipX, y: H - 50 });
+  }
+  function loseLife(why){
+    lives--;
+    elMsg.textContent = why;
+    sync();
+    if (lives <= 0) endGame();
+  }
+  function endGame(){
+    running = false;
+    if (timer) clearInterval(timer); timer = null;
+    elStart.style.display = ''; elStart.textContent = 'Play again';
+    elMsg.textContent = 'Game over! You blasted ' + hits + ' asteroids for ' + score + ' points' + (score >= best && score > 0 ? ' — a new best!' : '.') + ' Hit Play again.';
+    draw(); sync();
+  }
+  function tick(){
+    if (!running || paused) return;
+    shipX += dir * 6;
+    if (shipX < 28) shipX = 28;
+    if (shipX > W - 28) shipX = W - 28;
+    spawnT++;
+    if (spawnT >= 40){ spawnT = 0; spawnRock(); }
+    var i, j, b, r;
+    for (i = bullets.length - 1; i >= 0; i--){
+      b = bullets[i]; b.y -= 9;
+      if (b.y < -14){ bullets.splice(i, 1); continue; }
+      for (j = rocks.length - 1; j >= 0; j--){
+        r = rocks[j];
+        if (Math.abs(b.x - r.x) < r.r + 4 && Math.abs(b.y - r.y) < r.r + 6){
+          rocks.splice(j, 1); bullets.splice(i, 1);
+          score += 10; hits++;
+          if (score > best) best = score;
+          elMsg.textContent = '+10 — asteroid blasted!';
+          break;
+        }
+      }
+    }
+    for (i = rocks.length - 1; i >= 0; i--){
+      r = rocks[i]; r.y += r.v;
+      var hitShip = r.y + r.r > H - 46 && r.y - r.r < H - 8 && Math.abs(r.x - shipX) < r.r + 22;
+      if (hitShip){
+        rocks.splice(i, 1);
+        loseLife('An asteroid hit your ship — one life lost!');
+        if (!running) return;
+      } else if (r.y - r.r > H){
+        rocks.splice(i, 1);
+      }
+    }
+    draw(); sync();
+  }
+  function start(){
+    bullets = []; rocks = []; score = 0; hits = 0; lives = 3; running = true; paused = false; spawnT = 0; dir = 0;
+    shipX = W / 2;
+    elStart.style.display = 'none';
+    elMsg.textContent = 'Blast the asteroids before they hit you!';
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 30);
+    draw(); sync();
+  }
+  function togglePause(){
+    if (!running) return;
+    paused = !paused;
+    elMsg.textContent = paused ? 'Paused — the asteroids are frozen.' : 'Back to blasting!';
+    draw(); sync();
+  }
+  elStart.addEventListener('click', start);
+  document.getElementById('shootRestart').addEventListener('click', start);
+  elPause.addEventListener('click', togglePause);
+  var sbtns = document.querySelectorAll('[data-shoot]');
+  for (var b=0;b<sbtns.length;b++){
+    (function(btn){
+      var act = btn.getAttribute('data-shoot');
+      btn.addEventListener('pointerdown', function(e){
+        e.preventDefault();
+        if (act === 'left') dir = -1;
+        else if (act === 'right') dir = 1;
+        else if (act === 'fire') fire();
+      });
+      btn.addEventListener('pointerup', function(){ if (act !== 'fire') dir = 0; });
+      btn.addEventListener('pointerleave', function(){ if (act !== 'fire') dir = 0; });
+    })(sbtns[b]);
+  }
+  cv.addEventListener('pointermove', function(e){
+    if (!running || paused) return;
+    var r = cv.getBoundingClientRect();
+    shipX = ((e.clientX - r.left) / r.width) * W;
+    if (shipX < 28) shipX = 28;
+    if (shipX > W - 28) shipX = W - 28;
+    draw();
+  });
+  shipX = W / 2; bullets = []; rocks = []; score = 0; hits = 0; lives = 3; running = false; paused = false; timer = null; dir = 0; spawnT = 0;
+  draw(); sync();
+  return {
+    key: function(k){
+      if (k === ' '){ if (!running) start(); else fire(); return true; }
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ dir = -1; setTimeout(function(){ dir = 0; }, 120); return true; }
+      if (k === 'ArrowRight' || k === 'd' || k === 'D'){ dir = 1; setTimeout(function(){ dir = 0; }, 120); return true; }
+      if (k === 'ArrowUp' || k === 'w' || k === 'W'){ fire(); return true; }
+      return false;
+    },
+    stop: function(){ if (running){ paused = true; dir = 0; draw(); sync(); } }
+  };
+})();
+
+
 stoppers.snake = Snake.stop;
 stoppers.tetris = Tetris.stop;
 stoppers.g2048 = G2048.stop;
@@ -2964,10 +3772,15 @@ stoppers.connect4 = ConnectFour.stop;
 stoppers.whack = Whack.stop;
 stoppers.simon = Simon.stop;
 stoppers.hangman = Hangman.stop;
+stoppers.catch = Catcher.stop;
+stoppers.scramble = Scramble.stop;
+stoppers.slide = Slide.stop;
+stoppers.rps = RPS.stop;
+stoppers.shooter = Shooter.stop;
 starters.memory = function(){}; // memory board is always ready
 
 document.addEventListener('keydown', function(e){
-  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman };
+  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman, catch: Catcher, scramble: Scramble, slide: Slide, rps: RPS, shooter: Shooter };
   var g = games[active];
   if (!g) return;
   var tag = (e.target && e.target.tagName) || '';
