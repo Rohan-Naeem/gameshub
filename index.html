@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi and Blackjack. No downloads, no sign-up. Works on phone and desktop." />
+<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out. No downloads, no sign-up. Works on phone and desktop." />
 <link rel="icon" href="data:," />
 <title>HTML5 Games Hub — Play Snake, Tetris, 2048 & More Free Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -402,6 +402,32 @@
   .bj-hand-label{color:var(--ink-soft);text-align:center;margin:0;font-weight:700}
   .bj-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 
+  /* dice roll / coin flip */
+  .big-face{font-size:clamp(3.5rem,14vw,5.5rem);text-align:center;line-height:1.2;min-height:1.2em}
+  .face-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;text-align:center}
+  .face-row small{display:block;color:var(--ink-soft);font-weight:700}
+
+  /* reaction timer */
+  .react-box{
+    width:min(90vw,420px);min-height:180px;border-radius:16px;border:1px solid #333b47;
+    background:var(--stage-2);color:var(--stage-ink);font-size:1.3rem;font-weight:800;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer;
+  }
+  .react-box.wait{background:#7f1d1d;color:#fff}
+  .react-box.go{background:#16a34a;color:#fff}
+
+  /* number guesser */
+  .guess-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .guess-input{
+    width:130px;padding:12px;border-radius:12px;border:1px solid #333b47;
+    background:var(--stage-2);color:var(--stage-ink);font-size:1.1rem;text-align:center;
+  }
+
+  /* lights out */
+  .lights-grid{display:grid;grid-template-columns:repeat(5,min(15vw,64px));gap:6px;justify-content:center}
+  .lights-cell{aspect-ratio:1;border-radius:12px;border:1px solid #333b47;background:var(--stage-2);min-height:0;padding:0;cursor:pointer}
+  .lights-cell.on{background:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.55)}
+
 
   section.block{margin:52px 0 0}
   section.block h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900;margin:0 0 10px;letter-spacing:-.01em}
@@ -443,9 +469,9 @@
 <header class="hero">
   <div class="wrap">
     <h1>Free HTML5 games, <span class="hl">ready to play</span> in your browser</h1>
-    <p class="lede">One hub, twenty-five complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi and Blackjack. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
+    <p class="lede">One hub, thirty complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
     <div class="hero-stats">
-      <div class="stat"><b>25</b><span>games live now</span></div>
+      <div class="stat"><b>30</b><span>games live now</span></div>
       <div class="stat"><b>0</b><span>downloads needed</span></div>
       <div class="stat"><b>100%</b><span>free, no sign-up</span></div>
       <div class="stat"><b class="mono">49,600</b><span>monthly searches for Snake keywords alone</span></div>
@@ -791,6 +817,71 @@
       </div>
     </article>
 
+    <article class="card" data-cat="classic" data-game="dice">
+      <div class="card-art">
+        <span class="card-tag">Classic</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="24" width="52" height="52" rx="12" fill="#eef1e6"/><g fill="#101318"><circle cx="38" cy="38" r="6"/><circle cx="62" cy="38" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="38" cy="62" r="6"/><circle cx="62" cy="62" r="6"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Dice Roll</h3>
+        <p>Roll against the computer — highest die takes the round, first to 10 rounds wins the match.</p>
+        <div class="card-meta"><span>Classic</span><span>1 player</span><span>Click / Space</span></div>
+        <button class="play-btn" data-play="dice">Play Dice Roll</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="classic" data-game="coin">
+      <div class="card-art">
+        <span class="card-tag">Classic</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fbbf24"/><circle cx="50" cy="50" r="23" fill="none" stroke="#b45309" stroke-width="3"/><text x="50" y="60" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="24" fill="#92400e">H</text></svg>
+      </div>
+      <div class="card-body">
+        <h3>Coin Flip</h3>
+        <p>Call heads or tails before the flip and build the longest streak you can.</p>
+        <div class="card-meta"><span>Classic</span><span>1 player</span><span>Click / H &amp; T keys</span></div>
+        <button class="play-btn" data-play="coin">Play Coin Flip</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="arcade" data-game="reaction">
+      <div class="card-art">
+        <span class="card-tag">Arcade</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="55,10 28,55 47,55 40,90 74,42 53,42" fill="#facc15"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Reaction Timer</h3>
+        <p>Wait for green, then click as fast as you can. How many milliseconds is your best?</p>
+        <div class="card-meta"><span>Arcade</span><span>1 player</span><span>Click / Space</span></div>
+        <button class="play-btn" data-play="reaction">Play Reaction Timer</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle classic" data-game="guess">
+      <div class="card-art">
+        <span class="card-tag">Puzzle</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="72" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="64" fill="#a3e635">?</text></svg>
+      </div>
+      <div class="card-body">
+        <h3>Number Guesser</h3>
+        <p>I am thinking of a number from 1 to 100. Higher or lower — find it in as few guesses as you can.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Type + Enter</span></div>
+        <button class="play-btn" data-play="guess">Play Number Guesser</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle" data-game="lights">
+      <div class="card-art">
+        <span class="card-tag">Puzzle</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g><rect x="22" y="22" width="16" height="16" rx="3" fill="#fbbf24"/><rect x="42" y="22" width="16" height="16" rx="3" fill="#333b47"/><rect x="62" y="22" width="16" height="16" rx="3" fill="#fbbf24"/><rect x="22" y="42" width="16" height="16" rx="3" fill="#333b47"/><rect x="42" y="42" width="16" height="16" rx="3" fill="#fbbf24"/><rect x="62" y="42" width="16" height="16" rx="3" fill="#333b47"/><rect x="22" y="62" width="16" height="16" rx="3" fill="#fbbf24"/><rect x="42" y="62" width="16" height="16" rx="3" fill="#333b47"/><rect x="62" y="62" width="16" height="16" rx="3" fill="#fbbf24"/></g></svg>
+      </div>
+      <div class="card-body">
+        <h3>Lights Out</h3>
+        <p>Tap a light and it flips itself and its neighbours. Turn the whole 5×5 board off to win.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Click / tap</span></div>
+        <button class="play-btn" data-play="lights">Play Lights Out</button>
+      </div>
+    </article>
+
   </div>
 
   <!-- ============ PLAYER STAGE ============ -->
@@ -826,6 +917,11 @@
         <button class="stage-tab" role="tab" data-play="typing" aria-selected="false">Typing Rush</button>
         <button class="stage-tab" role="tab" data-play="hanoi" aria-selected="false">Tower of Hanoi</button>
         <button class="stage-tab" role="tab" data-play="blackjack" aria-selected="false">Blackjack</button>
+        <button class="stage-tab" role="tab" data-play="dice" aria-selected="false">Dice Roll</button>
+        <button class="stage-tab" role="tab" data-play="coin" aria-selected="false">Coin Flip</button>
+        <button class="stage-tab" role="tab" data-play="reaction" aria-selected="false">Reaction Timer</button>
+        <button class="stage-tab" role="tab" data-play="guess" aria-selected="false">Number Guesser</button>
+        <button class="stage-tab" role="tab" data-play="lights" aria-selected="false">Lights Out</button>
       </div>
     </div>
 
@@ -1368,6 +1464,103 @@
         </div>
       </div>
 
+      <!-- DICE ROLL -->
+      <div class="game-pane" id="pane-dice">
+        <div class="hud">
+          <div class="score-box"><small>You</small><b id="diceYou">0</b></div>
+          <div class="score-box"><small>Computer</small><b id="diceCpu">0</b></div>
+          <div class="score-box"><small>Matches won</small><b id="diceWins">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="dicePause">Pause</button>
+          <button class="stage-btn primary" id="diceRestart">New match</button>
+        </div>
+        <div class="play-area">
+          <div class="face-row">
+            <div><div class="big-face" id="diceYouFace">⚀</div><small>You</small></div>
+            <div><div class="big-face" id="diceCpuFace">⚅</div><small>Computer</small></div>
+          </div>
+          <div class="game-msg" id="diceMsg">Press Roll — highest die takes the round, first to 10 wins.</div>
+          <button class="stage-btn primary" id="diceRoll" style="min-width:160px">Roll the dice</button>
+          <p class="howto"><b>How to play:</b> you and the computer each roll one die. The higher roll takes the round; a tie replays. First to 10 rounds wins the match. <kbd>Space</kbd> rolls, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- COIN FLIP -->
+      <div class="game-pane" id="pane-coin">
+        <div class="hud">
+          <div class="score-box"><small>Correct</small><b id="coinRight">0</b></div>
+          <div class="score-box"><small>Flips</small><b id="coinTotal">0</b></div>
+          <div class="score-box"><small>Best streak</small><b id="coinBest">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="coinPause">Pause</button>
+          <button class="stage-btn primary" id="coinRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="big-face" id="coinFace">🪙</div>
+          <div class="game-msg" id="coinMsg">Call it — heads or tails?</div>
+          <div class="bj-actions">
+            <button class="stage-btn primary" id="coinHeads" style="min-width:120px">Heads</button>
+            <button class="stage-btn" id="coinTails" style="min-width:120px">Tails</button>
+          </div>
+          <p class="howto"><b>How to play:</b> call heads or tails, then the coin flips. A correct call grows your streak; a miss resets it. <kbd>H</kbd> calls heads, <kbd>T</kbd> calls tails, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- REACTION TIMER -->
+      <div class="game-pane" id="pane-reaction">
+        <div class="hud">
+          <div class="score-box"><small>Last (ms)</small><b id="reactLast">—</b></div>
+          <div class="score-box"><small>Best (ms)</small><b id="reactBest">—</b></div>
+          <div class="score-box"><small>Tries</small><b id="reactTries">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="reactPause">Pause</button>
+          <button class="stage-btn primary" id="reactRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <button class="react-box" id="reactBox">Click to start</button>
+          <div class="game-msg" id="reactMsg">Click the box, wait for green, then click as fast as you can.</div>
+          <p class="howto"><b>How to play:</b> click to start, wait while the box is red, and click the instant it turns green. Clicking too early cancels the try. <kbd>Space</kbd> works too, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- NUMBER GUESSER -->
+      <div class="game-pane" id="pane-guess">
+        <div class="hud">
+          <div class="score-box"><small>Guesses</small><b id="guessCount">0</b></div>
+          <div class="score-box"><small>Range</small><b id="guessRange">1–100</b></div>
+          <div class="score-box"><small>Best</small><b id="guessBest">—</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="guessPause">Pause</button>
+          <button class="stage-btn primary" id="guessRestart">New number</button>
+        </div>
+        <div class="play-area">
+          <div class="big-face" id="guessFace">?</div>
+          <div class="game-msg" id="guessMsg">I am thinking of a number from 1 to 100. Take a guess.</div>
+          <div class="guess-row">
+            <input class="guess-input" id="guessInput" type="number" min="1" max="100" placeholder="1–100" aria-label="Your guess" />
+            <button class="stage-btn primary" id="guessBtn" style="min-width:120px">Guess</button>
+          </div>
+          <p class="howto"><b>How to play:</b> type a number from 1 to 100 and press Guess or <kbd>Enter</kbd>. You will be told higher or lower, and the range narrows until you find it. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- LIGHTS OUT -->
+      <div class="game-pane" id="pane-lights">
+        <div class="hud">
+          <div class="score-box"><small>Moves</small><b id="lightsMoves">0</b></div>
+          <div class="score-box"><small>Lights on</small><b id="lightsOn">0</b></div>
+          <div class="score-box"><small>Puzzles won</small><b id="lightsWins">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="lightsPause">Pause</button>
+          <button class="stage-btn primary" id="lightsRestart">New puzzle</button>
+        </div>
+        <div class="play-area">
+          <div class="lights-grid" id="lightsGrid" aria-label="Lights Out board"></div>
+          <div class="game-msg" id="lightsMsg">Turn every light off. Tapping a light flips it and its neighbours.</div>
+          <p class="howto"><b>How to play:</b> tap any light to flip it plus the lights directly above, below, left and right of it. Clear the whole 5×5 board in as few moves as you can. <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
 
   </section>
 
@@ -1396,7 +1589,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi and Blackjack checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi and Blackjack were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
+    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -1409,7 +1602,7 @@
       </details>
       <details>
         <summary>Do the games work on a phone?</summary>
-        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, Flappy Bird is a single tap, Fruit Catcher and Space Shooter use arrow keys or on-screen buttons, Word Scramble is type-the-letters, Sliding Puzzle is tap-a-tile, Rock Paper Scissors is tap-a-choice, Bubble Pop is tap-to-pop, Maze Escape has on-screen arrows, Typing Rush is type-the-word, Tower of Hanoi is tap-a-peg, and Blackjack is tap-to-hit-or-stand. On desktop, the keyboard controls are listed under each game.</p>
+        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, Flappy Bird is a single tap, Fruit Catcher and Space Shooter use arrow keys or on-screen buttons, Word Scramble is type-the-letters, Sliding Puzzle is tap-a-tile, Rock Paper Scissors is tap-a-choice, Bubble Pop is tap-to-pop, Maze Escape has on-screen arrows, Typing Rush is type-the-word, Tower of Hanoi is tap-a-peg, Blackjack is tap-to-hit-or-stand, Dice Roll and Reaction Timer are tap-to-play, Coin Flip is tap-to-call, Number Guesser is type-a-number, and Lights Out is tap-a-light. On desktop, the keyboard controls are listed under each game.</p>
       </details>
       <details>
         <summary>Which game should I start with?</summary>
@@ -1417,7 +1610,7 @@
       </details>
       <details>
         <summary>Are more games coming?</summary>
-        <p>Yes — the hub grows in daily batches of five. The latest batch added Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi and Blackjack alongside the first twenty games. New games get added to this same hub rather than split across separate sites.</p>
+        <p>Yes — the hub grows in daily batches of five. The latest batch added Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out alongside the first twenty-five games. New games get added to this same hub rather than split across separate sites.</p>
       </details>
       <details>
         <summary>Do my high scores get saved?</summary>
@@ -1431,7 +1624,7 @@
 <footer>
   <div class="wrap">
     <span><strong>HTML5 Games Hub</strong> — free browser games, no downloads.</span>
-    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman · Fruit Catcher · Word Scramble · Sliding Puzzle · Rock Paper Scissors · Space Shooter · Bubble Pop · Maze Escape · Typing Rush · Tower of Hanoi · Blackjack</span>
+    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman · Fruit Catcher · Word Scramble · Sliding Puzzle · Rock Paper Scissors · Space Shooter · Bubble Pop · Maze Escape · Typing Rush · Tower of Hanoi · Blackjack · Dice Roll · Coin Flip · Reaction Timer · Number Guesser · Lights Out</span>
   </div>
 </footer>
 
@@ -1466,7 +1659,12 @@ var GAMES = {
   maze:   { title:'Now playing: Maze Escape', sub:'Find your way out of the maze.' },
   typing: { title:'Now playing: Typing Rush', sub:'Type the falling words before they land.' },
   hanoi:  { title:'Now playing: Tower of Hanoi', sub:'Move the stack to the far peg in 31 moves.' },
-  blackjack:{ title:'Now playing: Blackjack', sub:'Beat the dealer to 21 without going over.' }
+  blackjack:{ title:'Now playing: Blackjack', sub:'Beat the dealer to 21 without going over.' },
+  dice:   { title:'Now playing: Dice Roll', sub:'Highest die takes the round — first to 10.' },
+  coin:   { title:'Now playing: Coin Flip', sub:'Call heads or tails and build your streak.' },
+  reaction:{ title:'Now playing: Reaction Timer', sub:'Wait for green, then click fast.' },
+  guess:  { title:'Now playing: Number Guesser', sub:'Higher or lower — find the number.' },
+  lights: { title:'Now playing: Lights Out', sub:'Turn the whole board off.' }
 };
 var active = 'snake';
 var stoppers = {}; // name -> fn that halts loops
@@ -4620,6 +4818,317 @@ var Blackjack = (function(){
 })();
 
 
+/* ================= DICE ROLL ================= */
+var Dice = (function(){
+  var FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+  var elYou = document.getElementById('diceYou'), elCpu = document.getElementById('diceCpu'),
+      elWins = document.getElementById('diceWins'), elYouFace = document.getElementById('diceYouFace'),
+      elCpuFace = document.getElementById('diceCpuFace'), elMsg = document.getElementById('diceMsg'),
+      elPause = document.getElementById('dicePause'), elRoll = document.getElementById('diceRoll');
+  var you, cpu, wins, paused, rolling;
+  function sync(){
+    elYou.textContent = you; elCpu.textContent = cpu; elWins.textContent = wins;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    elRoll.disabled = paused || rolling;
+  }
+  function roll(){
+    if (paused || rolling) return;
+    rolling = true; sync();
+    var ticks = 0;
+    var iv = setInterval(function(){
+      elYouFace.textContent = FACES[Math.floor(Math.random() * 6)];
+      elCpuFace.textContent = FACES[Math.floor(Math.random() * 6)];
+      if (++ticks >= 8){
+        clearInterval(iv);
+        var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
+        elYouFace.textContent = FACES[a - 1]; elCpuFace.textContent = FACES[b - 1];
+        if (a > b){ you++; elMsg.textContent = 'You rolled ' + a + ' vs ' + b + ' — round to you.'; }
+        else if (b > a){ cpu++; elMsg.textContent = 'Computer rolled ' + b + ' vs your ' + a + ' — round to the computer.'; }
+        else elMsg.textContent = 'Both rolled ' + a + ' — a tie, roll again.';
+        if (you >= 10 || cpu >= 10){
+          if (you >= 10){ wins++; elMsg.textContent = 'Match won ' + you + '–' + cpu + '! New match — first to 10.'; }
+          else elMsg.textContent = 'Computer wins the match ' + cpu + '–' + you + '. New match — first to 10.';
+          you = 0; cpu = 0;
+        }
+        rolling = false; sync();
+      }
+    }, 70);
+  }
+  function reset(){
+    you = 0; cpu = 0; paused = false; rolling = false;
+    elYouFace.textContent = '⚀'; elCpuFace.textContent = '⚅';
+    elMsg.textContent = 'Press Roll — highest die takes the round, first to 10 wins.';
+    sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Press Roll to keep going.'; sync(); }
+  elRoll.addEventListener('click', roll);
+  document.getElementById('diceRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  you = 0; cpu = 0; wins = 0; paused = false; rolling = false;
+  sync();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === ' '){ roll(); return true; }
+      return false;
+    },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= COIN FLIP ================= */
+var Coin = (function(){
+  var elRight = document.getElementById('coinRight'), elTotal = document.getElementById('coinTotal'),
+      elBest = document.getElementById('coinBest'), elFace = document.getElementById('coinFace'),
+      elMsg = document.getElementById('coinMsg'), elPause = document.getElementById('coinPause'),
+      elHeads = document.getElementById('coinHeads'), elTails = document.getElementById('coinTails');
+  var right, total, streak, best, paused, flipping;
+  function sync(){
+    elRight.textContent = right; elTotal.textContent = total; elBest.textContent = best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    elHeads.disabled = paused || flipping; elTails.disabled = paused || flipping;
+  }
+  function flip(call){
+    if (paused || flipping) return;
+    flipping = true; sync();
+    var ticks = 0;
+    var iv = setInterval(function(){
+      elFace.textContent = ticks % 2 ? '🪙' : '✨';
+      if (++ticks >= 8){
+        clearInterval(iv);
+        var landed = Math.random() < 0.5 ? 'heads' : 'tails';
+        total++;
+        elFace.textContent = landed === 'heads' ? '👑' : '🦅';
+        if (landed === call){
+          right++; streak++; if (streak > best) best = streak;
+          elMsg.textContent = 'It landed ' + landed + ' — correct! Streak: ' + streak + '. Call again.';
+        } else {
+          streak = 0;
+          elMsg.textContent = 'It landed ' + landed + ' — you called ' + call + '. Streak reset, call again.';
+        }
+        flipping = false; sync();
+      }
+    }, 80);
+  }
+  function reset(){
+    right = 0; total = 0; streak = 0; paused = false; flipping = false;
+    elFace.textContent = '🪙';
+    elMsg.textContent = 'Call it — heads or tails?';
+    sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Call it — heads or tails?'; sync(); }
+  elHeads.addEventListener('click', function(){ flip('heads'); });
+  elTails.addEventListener('click', function(){ flip('tails'); });
+  document.getElementById('coinRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  right = 0; total = 0; streak = 0; best = 0; paused = false; flipping = false;
+  sync();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === 'h' || k === 'H'){ flip('heads'); return true; }
+      if (k === 't' || k === 'T'){ flip('tails'); return true; }
+      return false;
+    },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= REACTION TIMER ================= */
+var Reaction = (function(){
+  var elLast = document.getElementById('reactLast'), elBest = document.getElementById('reactBest'),
+      elTries = document.getElementById('reactTries'), elBox = document.getElementById('reactBox'),
+      elMsg = document.getElementById('reactMsg'), elPause = document.getElementById('reactPause');
+  var state, timer, goAt, best, tries, paused;
+  function sync(){
+    elBest.textContent = best === null ? '—' : best;
+    elTries.textContent = tries;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+  }
+  function setBox(cls, text){ elBox.className = 'react-box' + (cls ? ' ' + cls : ''); elBox.textContent = text; }
+  function arm(){
+    state = 'waiting';
+    setBox('wait', 'Wait for green…');
+    elMsg.textContent = 'Wait for it…';
+    timer = setTimeout(function(){
+      state = 'go'; goAt = Date.now();
+      setBox('go', 'CLICK!');
+    }, 1200 + Math.random() * 2800);
+  }
+  function press(){
+    if (paused) return;
+    if (state === 'idle'){ arm(); return; }
+    if (state === 'waiting'){
+      clearTimeout(timer); state = 'idle';
+      setBox('', 'Too soon! Click to try again');
+      elMsg.textContent = 'Too early — the box was still red. Click to try again.';
+      return;
+    }
+    if (state === 'go'){
+      var ms = Date.now() - goAt;
+      tries++; elLast.textContent = ms;
+      if (best === null || ms < best) best = ms;
+      state = 'idle';
+      setBox('', ms + ' ms — click to go again');
+      elMsg.textContent = ms < 200 ? 'Lightning! ' + ms + ' ms.' : ms < 300 ? 'Fast — ' + ms + ' ms.' : ms + ' ms. Click to try to beat it.';
+      sync();
+    }
+  }
+  function reset(){
+    clearTimeout(timer); state = 'idle'; paused = false;
+    elLast.textContent = '—';
+    setBox('', 'Click to start');
+    elMsg.textContent = 'Click the box, wait for green, then click as fast as you can.';
+    sync();
+  }
+  function togglePause(){
+    paused = !paused;
+    if (paused && state === 'waiting'){ clearTimeout(timer); state = 'idle'; setBox('', 'Paused — click Resume, then the box'); }
+    elMsg.textContent = paused ? 'Paused.' : 'Click the box, wait for green, then click.';
+    sync();
+  }
+  elBox.addEventListener('click', press);
+  document.getElementById('reactRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  state = 'idle'; best = null; tries = 0; paused = false;
+  sync();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === ' '){ press(); return true; }
+      return false;
+    },
+    stop: function(){ clearTimeout(timer); if (state === 'waiting'){ state = 'idle'; setBox('', 'Click to start'); } if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= NUMBER GUESSER ================= */
+var Guess = (function(){
+  var elCount = document.getElementById('guessCount'), elRange = document.getElementById('guessRange'),
+      elBest = document.getElementById('guessBest'), elFace = document.getElementById('guessFace'),
+      elMsg = document.getElementById('guessMsg'), elPause = document.getElementById('guessPause'),
+      elInput = document.getElementById('guessInput'), elBtn = document.getElementById('guessBtn');
+  var secret, count, lo, hi, best, paused, done;
+  function sync(){
+    elCount.textContent = count;
+    elRange.textContent = lo + '–' + hi;
+    elBest.textContent = best === null ? '—' : best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    elBtn.disabled = paused || done; elInput.disabled = paused || done;
+  }
+  function guess(){
+    if (paused || done) return;
+    var n = parseInt(elInput.value, 10);
+    if (isNaN(n) || n < 1 || n > 100){ elMsg.textContent = 'Type a whole number from 1 to 100.'; return; }
+    count++;
+    elFace.textContent = n;
+    if (n === secret){
+      done = true;
+      if (best === null || count < best) best = count;
+      elFace.textContent = '🎉';
+      elMsg.textContent = 'Correct — it was ' + secret + '! You found it in ' + count + (count === 1 ? ' guess.' : ' guesses.') + ' Press New number to play again.';
+    } else if (n < secret){
+      if (n + 1 > lo) lo = n + 1;
+      elMsg.textContent = n + ' is too low — go higher. It is between ' + lo + ' and ' + hi + '.';
+    } else {
+      if (n - 1 < hi) hi = n - 1;
+      elMsg.textContent = n + ' is too high — go lower. It is between ' + lo + ' and ' + hi + '.';
+    }
+    elInput.value = '';
+    sync();
+    if (!done) elInput.focus();
+  }
+  function reset(){
+    secret = 1 + Math.floor(Math.random() * 100);
+    count = 0; lo = 1; hi = 100; paused = false; done = false;
+    elFace.textContent = '?'; elInput.value = '';
+    elMsg.textContent = 'I am thinking of a number from 1 to 100. Take a guess.';
+    sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Take a guess — between ' + lo + ' and ' + hi + '.'; sync(); }
+  elBtn.addEventListener('click', guess);
+  elInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') guess(); });
+  document.getElementById('guessRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  best = null;
+  reset();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      return false;
+    },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= LIGHTS OUT ================= */
+var Lights = (function(){
+  var elMoves = document.getElementById('lightsMoves'), elOn = document.getElementById('lightsOn'),
+      elWins = document.getElementById('lightsWins'), elGrid = document.getElementById('lightsGrid'),
+      elMsg = document.getElementById('lightsMsg'), elPause = document.getElementById('lightsPause');
+  var cells = [], board, moves, wins, paused, done;
+  for (var i = 0; i < 25; i++){
+    (function(idx){
+      var b = document.createElement('button');
+      b.className = 'lights-cell';
+      b.setAttribute('aria-label', 'Light ' + (idx + 1));
+      b.addEventListener('click', function(){ press(idx); });
+      elGrid.appendChild(b);
+      cells.push(b);
+    })(i);
+  }
+  function flip(idx){
+    var r = Math.floor(idx / 5), c = idx % 5;
+    var targets = [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
+    for (var t = 0; t < targets.length; t++){
+      var rr = targets[t][0], cc = targets[t][1];
+      if (rr >= 0 && rr < 5 && cc >= 0 && cc < 5) board[rr * 5 + cc] = !board[rr * 5 + cc];
+    }
+  }
+  function onCount(){ var n = 0; for (var i = 0; i < 25; i++) if (board[i]) n++; return n; }
+  function sync(){
+    for (var i = 0; i < 25; i++) cells[i].classList.toggle('on', !!board[i]);
+    elMoves.textContent = moves; elOn.textContent = onCount(); elWins.textContent = wins;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    for (var j = 0; j < 25; j++) cells[j].disabled = paused || done;
+  }
+  function press(idx){
+    if (paused || done) return;
+    flip(idx); moves++;
+    if (onCount() === 0){
+      done = true; wins++;
+      elMsg.textContent = 'All lights out in ' + moves + ' moves — puzzle solved! Press New puzzle for another.';
+    } else {
+      elMsg.textContent = onCount() + ' lights still on after ' + moves + ' moves.';
+    }
+    sync();
+  }
+  function reset(){
+    board = [];
+    for (var i = 0; i < 25; i++) board.push(false);
+    // Scramble by pressing random lights from the solved board, so it is always solvable.
+    do {
+      for (var p = 0; p < 10; p++) flip(Math.floor(Math.random() * 25));
+    } while (onCount() === 0);
+    moves = 0; paused = false; done = false;
+    elMsg.textContent = 'Turn every light off. Tapping a light flips it and its neighbours.';
+    sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Turn every light off.'; sync(); }
+  document.getElementById('lightsRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  wins = 0;
+  reset();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      return false;
+    },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+
 stoppers.snake = Snake.stop;
 stoppers.tetris = Tetris.stop;
 stoppers.g2048 = G2048.stop;
@@ -4645,10 +5154,15 @@ stoppers.maze = Maze.stop;
 stoppers.typing = Typing.stop;
 stoppers.hanoi = Hanoi.stop;
 stoppers.blackjack = Blackjack.stop;
+stoppers.dice = Dice.stop;
+stoppers.coin = Coin.stop;
+stoppers.reaction = Reaction.stop;
+stoppers.guess = Guess.stop;
+stoppers.lights = Lights.stop;
 starters.memory = function(){}; // memory board is always ready
 
 document.addEventListener('keydown', function(e){
-  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman, catch: Catcher, scramble: Scramble, slide: Slide, rps: RPS, shooter: Shooter, bubble: Bubble, maze: Maze, typing: Typing, hanoi: Hanoi, blackjack: Blackjack };
+  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman, catch: Catcher, scramble: Scramble, slide: Slide, rps: RPS, shooter: Shooter, bubble: Bubble, maze: Maze, typing: Typing, hanoi: Hanoi, blackjack: Blackjack, dice: Dice, coin: Coin, reaction: Reaction, guess: Guess, lights: Lights };
   var g = games[active];
   if (!g) return;
   var tag = (e.target && e.target.tagName) || '';
