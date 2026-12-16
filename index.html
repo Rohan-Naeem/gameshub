@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out. No downloads, no sign-up. Works on phone and desktop." />
+<meta name="description" content="Play free HTML5 games online — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser, Lights Out, Color Match, Higher or Lower, Math Sprint, Aim Trainer and Stopwatch Challenge. No downloads, no sign-up. Works on phone and desktop." />
 <link rel="icon" href="data:," />
 <title>HTML5 Games Hub — Play Snake, Tetris, 2048 & More Free Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -428,6 +428,22 @@
   .lights-cell{aspect-ratio:1;border-radius:12px;border:1px solid #333b47;background:var(--stage-2);min-height:0;padding:0;cursor:pointer}
   .lights-cell.on{background:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.55)}
 
+  /* color match / math sprint */
+  .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,180px));gap:10px;justify-content:center}
+  .choice-btn{min-height:52px;font-size:1.05rem}
+  .color-word{font-size:clamp(2.6rem,11vw,4.2rem);font-weight:900;text-align:center;line-height:1.15;min-height:1.15em;letter-spacing:.02em}
+
+  /* higher or lower */
+  .hilo-card{width:110px;height:150px;margin:0 auto;border-radius:14px;border:1px solid #333b47;background:#eef1e6;color:#101318;font-weight:900;font-size:3.4rem;display:flex;align-items:center;justify-content:center}
+
+  /* aim trainer */
+  .aim-box{position:relative;width:min(92vw,460px);height:300px;border-radius:16px;border:1px solid #333b47;background:var(--stage-2);overflow:hidden}
+  .aim-target{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:4px solid #fff;background:#ef4444;color:#fff;font-size:1.2rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .aim-target[hidden]{display:none}
+
+  /* stopwatch challenge */
+  .stopwatch-face{font-family:"JetBrains Mono",monospace;font-size:clamp(2.8rem,12vw,4.6rem);font-weight:800;text-align:center;line-height:1.15;min-height:1.15em}
+
 
   section.block{margin:52px 0 0}
   section.block h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900;margin:0 0 10px;letter-spacing:-.01em}
@@ -469,9 +485,9 @@
 <header class="hero">
   <div class="wrap">
     <h1>Free HTML5 games, <span class="hl">ready to play</span> in your browser</h1>
-    <p class="lede">One hub, thirty complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
+    <p class="lede">One hub, thirty-five complete games — Snake, Tetris, 2048, Memory Match, Flappy Bird, Block Breaker, Dino Runner, Minesweeper, Sudoku, Pong, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser, Lights Out, Color Match, Higher or Lower, Math Sprint, Aim Trainer and Stopwatch Challenge. No downloads, no installs, no sign-up. Every game runs right on this page and works with keyboard, mouse and touch.</p>
     <div class="hero-stats">
-      <div class="stat"><b>30</b><span>games live now</span></div>
+      <div class="stat"><b>35</b><span>games live now</span></div>
       <div class="stat"><b>0</b><span>downloads needed</span></div>
       <div class="stat"><b>100%</b><span>free, no sign-up</span></div>
       <div class="stat"><b class="mono">49,600</b><span>monthly searches for Snake keywords alone</span></div>
@@ -882,6 +898,71 @@
       </div>
     </article>
 
+    <article class="card" data-cat="puzzle arcade" data-game="color">
+      <div class="card-art">
+        <span class="card-tag">Puzzle</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="38" r="20" fill="#ef4444" opacity=".85"/><circle cx="65" cy="38" r="20" fill="#3b82f6" opacity=".85"/><circle cx="50" cy="64" r="20" fill="#facc15" opacity=".85"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Color Match</h3>
+        <p>The word says one colour but the ink is another. Tap the ink colour, not the word, and build your streak.</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Click / 1–4 keys</span></div>
+        <button class="play-btn" data-play="color">Play Color Match</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="classic" data-game="hilo">
+      <div class="card-art">
+        <span class="card-tag">Classic</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="18" width="44" height="64" rx="8" fill="#eef1e6"/><text x="50" y="62" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="34" fill="#101318">7</text><polygon points="50,8 40,20 60,20" fill="#a3e635"/><polygon points="50,94 40,82 60,82" fill="#ef4444"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Higher or Lower</h3>
+        <p>Will the next card be higher or lower than the one showing? Call it right to grow your streak.</p>
+        <div class="card-meta"><span>Classic</span><span>1 player</span><span>Click / arrow keys</span></div>
+        <button class="play-btn" data-play="hilo">Play Higher or Lower</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="puzzle" data-game="math">
+      <div class="card-art">
+        <span class="card-tag">Puzzle</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="66" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="42" fill="#a3e635">7+8</text></svg>
+      </div>
+      <div class="card-body">
+        <h3>Math Sprint</h3>
+        <p>Quick sums, four answers, one right. How many can you get right in a row?</p>
+        <div class="card-meta"><span>Puzzle</span><span>1 player</span><span>Click / 1–4 keys</span></div>
+        <button class="play-btn" data-play="math">Play Math Sprint</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="arcade" data-game="aim">
+      <div class="card-art">
+        <span class="card-tag">Arcade</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="#ef4444" stroke-width="8"/><circle cx="50" cy="50" r="19" fill="none" stroke="#eef1e6" stroke-width="7"/><circle cx="50" cy="50" r="6" fill="#ef4444"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Aim Trainer</h3>
+        <p>A target jumps around the box. Hit 20 targets as fast as you can — misses count against you.</p>
+        <div class="card-meta"><span>Arcade</span><span>1 player</span><span>Click / tap</span></div>
+        <button class="play-btn" data-play="aim">Play Aim Trainer</button>
+      </div>
+    </article>
+
+    <article class="card" data-cat="arcade classic" data-game="stopwatch">
+      <div class="card-art">
+        <span class="card-tag">Arcade</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="42" y="8" width="16" height="8" rx="3" fill="#eef1e6"/><circle cx="50" cy="58" r="34" fill="none" stroke="#eef1e6" stroke-width="7"/><line x1="50" y1="58" x2="50" y2="34" stroke="#a3e635" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="58" x2="66" y2="66" stroke="#a3e635" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="card-body">
+        <h3>Stopwatch Challenge</h3>
+        <p>Start the clock and stop it as close to the target time as you can. Within a tenth of a second is sharp.</p>
+        <div class="card-meta"><span>Arcade</span><span>1 player</span><span>Click / Space</span></div>
+        <button class="play-btn" data-play="stopwatch">Play Stopwatch Challenge</button>
+      </div>
+    </article>
+
   </div>
 
   <!-- ============ PLAYER STAGE ============ -->
@@ -922,6 +1003,11 @@
         <button class="stage-tab" role="tab" data-play="reaction" aria-selected="false">Reaction Timer</button>
         <button class="stage-tab" role="tab" data-play="guess" aria-selected="false">Number Guesser</button>
         <button class="stage-tab" role="tab" data-play="lights" aria-selected="false">Lights Out</button>
+        <button class="stage-tab" role="tab" data-play="color" aria-selected="false">Color Match</button>
+        <button class="stage-tab" role="tab" data-play="hilo" aria-selected="false">Higher or Lower</button>
+        <button class="stage-tab" role="tab" data-play="math" aria-selected="false">Math Sprint</button>
+        <button class="stage-tab" role="tab" data-play="aim" aria-selected="false">Aim Trainer</button>
+        <button class="stage-tab" role="tab" data-play="stopwatch" aria-selected="false">Stopwatch Challenge</button>
       </div>
     </div>
 
@@ -1561,6 +1647,111 @@
         </div>
       </div>
 
+      <!-- COLOR MATCH -->
+      <div class="game-pane" id="pane-color">
+        <div class="hud">
+          <div class="score-box"><small>Correct</small><b id="colorRight">0</b></div>
+          <div class="score-box"><small>Rounds</small><b id="colorTotal">0</b></div>
+          <div class="score-box"><small>Best streak</small><b id="colorBest">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="colorPause">Pause</button>
+          <button class="stage-btn primary" id="colorRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="color-word" id="colorWord">RED</div>
+          <div class="game-msg" id="colorMsg">Tap the colour of the ink — not the word it spells.</div>
+          <div class="choice-grid">
+            <button class="stage-btn choice-btn" id="colorBtn0">Red</button>
+            <button class="stage-btn choice-btn" id="colorBtn1">Blue</button>
+            <button class="stage-btn choice-btn" id="colorBtn2">Green</button>
+            <button class="stage-btn choice-btn" id="colorBtn3">Yellow</button>
+          </div>
+          <p class="howto"><b>How to play:</b> the big word is printed in a colour that usually does not match what it says. Tap the button naming the ink colour. A correct tap grows your streak; a miss resets it. Keys <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- HIGHER OR LOWER -->
+      <div class="game-pane" id="pane-hilo">
+        <div class="hud">
+          <div class="score-box"><small>Streak</small><b id="hiloStreak">0</b></div>
+          <div class="score-box"><small>Correct</small><b id="hiloRight">0</b></div>
+          <div class="score-box"><small>Best streak</small><b id="hiloBest">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="hiloPause">Pause</button>
+          <button class="stage-btn primary" id="hiloRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="hilo-card" id="hiloCard">7</div>
+          <div class="game-msg" id="hiloMsg">Will the next card be higher or lower?</div>
+          <div class="bj-actions">
+            <button class="stage-btn primary" id="hiloHigher" style="min-width:130px">Higher ▲</button>
+            <button class="stage-btn" id="hiloLower" style="min-width:130px">Lower ▼</button>
+          </div>
+          <p class="howto"><b>How to play:</b> cards run Ace (low) to King (high). Call whether the next card beats the one showing. A tie keeps your streak and deals again. <kbd>↑</kbd> calls higher, <kbd>↓</kbd> calls lower, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- MATH SPRINT -->
+      <div class="game-pane" id="pane-math">
+        <div class="hud">
+          <div class="score-box"><small>Correct</small><b id="mathRight">0</b></div>
+          <div class="score-box"><small>Questions</small><b id="mathTotal">0</b></div>
+          <div class="score-box"><small>Best streak</small><b id="mathBest">0</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="mathPause">Pause</button>
+          <button class="stage-btn primary" id="mathRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="color-word" id="mathQuestion">7 + 8 = ?</div>
+          <div class="game-msg" id="mathMsg">Pick the right answer as fast as you can.</div>
+          <div class="choice-grid">
+            <button class="stage-btn choice-btn" id="mathBtn0">15</button>
+            <button class="stage-btn choice-btn" id="mathBtn1">14</button>
+            <button class="stage-btn choice-btn" id="mathBtn2">16</button>
+            <button class="stage-btn choice-btn" id="mathBtn3">13</button>
+          </div>
+          <p class="howto"><b>How to play:</b> solve the sum and tap the correct answer out of four. Questions mix addition, subtraction and multiplication, and a correct answer grows your streak. Keys <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- AIM TRAINER -->
+      <div class="game-pane" id="pane-aim">
+        <div class="hud">
+          <div class="score-box"><small>Hits</small><b id="aimHits">0</b></div>
+          <div class="score-box"><small>Misses</small><b id="aimMisses">0</b></div>
+          <div class="score-box"><small>Best (20 hits)</small><b id="aimBest">—</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="aimPause">Pause</button>
+          <button class="stage-btn primary" id="aimRestart">Restart</button>
+        </div>
+        <div class="play-area">
+          <div class="aim-box" id="aimBox">
+            <button class="aim-target" id="aimTarget" aria-label="Target" hidden>◎</button>
+          </div>
+          <div class="game-msg" id="aimMsg">Press Start, then hit the target 20 times as fast as you can.</div>
+          <button class="stage-btn primary" id="aimStart" style="min-width:160px">Start</button>
+          <p class="howto"><b>How to play:</b> press Start and a target appears somewhere in the box. Every hit moves it to a new spot; clicking empty space counts as a miss. Hit 20 targets to finish and set your best time. <kbd>Space</kbd> starts, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
+      <!-- STOPWATCH CHALLENGE -->
+      <div class="game-pane" id="pane-stopwatch">
+        <div class="hud">
+          <div class="score-box"><small>Target</small><b id="stopwatchTarget">5.00s</b></div>
+          <div class="score-box"><small>Last error</small><b id="stopwatchLast">—</b></div>
+          <div class="score-box"><small>Best error</small><b id="stopwatchBest">—</b></div>
+          <div class="spacer"></div>
+          <button class="stage-btn" id="stopwatchPause">Pause</button>
+          <button class="stage-btn primary" id="stopwatchRestart">New target</button>
+        </div>
+        <div class="play-area">
+          <div class="stopwatch-face" id="stopwatchFace">0.00</div>
+          <div class="game-msg" id="stopwatchMsg">Press Start, count in your head, and stop as close to the target as you can.</div>
+          <button class="stage-btn primary" id="stopwatchBtn" style="min-width:160px">Start</button>
+          <p class="howto"><b>How to play:</b> press Start, then press Stop when you think the target time has passed. Your error is shown in seconds — under 0.10s is sharp, under 0.03s is elite. Each new target is between 3 and 8 seconds. <kbd>Space</kbd> starts and stops, <kbd>P</kbd> pauses.</p>
+        </div>
+      </div>
+
 
   </section>
 
@@ -1589,7 +1780,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
+    <p class="note">Source: Semrush via RankyTools, checked 2 Dec 2026 — 4 of 10 planned seed keywords completed before the tool's daily limit; Flappy Bird, Memory, Block Breaker, Dino, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser, Lights Out, Color Match, Higher or Lower, Math Sprint, Aim Trainer and Stopwatch Challenge checks are still pending. Block Breaker, Dino Runner, Minesweeper, Sudoku, Tic-Tac-Toe, Connect Four, Whack-a-Mole, Simon Says, Hangman, Fruit Catcher, Word Scramble, Sliding Puzzle, Rock Paper Scissors, Space Shooter, Bubble Pop, Maze Escape, Typing Rush, Tower of Hanoi, Blackjack, Dice Roll, Coin Flip, Reaction Timer, Number Guesser, Lights Out, Color Match, Higher or Lower, Math Sprint, Aim Trainer and Stopwatch Challenge were added ahead of their checks because they are the classics players expect in a games hub — their numbers will be added here once the checks complete.</p>
   </section>
 
   <!-- ============ FAQ ============ -->
@@ -1602,7 +1793,7 @@
       </details>
       <details>
         <summary>Do the games work on a phone?</summary>
-        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, Flappy Bird is a single tap, Fruit Catcher and Space Shooter use arrow keys or on-screen buttons, Word Scramble is type-the-letters, Sliding Puzzle is tap-a-tile, Rock Paper Scissors is tap-a-choice, Bubble Pop is tap-to-pop, Maze Escape has on-screen arrows, Typing Rush is type-the-word, Tower of Hanoi is tap-a-peg, Blackjack is tap-to-hit-or-stand, Dice Roll and Reaction Timer are tap-to-play, Coin Flip is tap-to-call, Number Guesser is type-a-number, and Lights Out is tap-a-light. On desktop, the keyboard controls are listed under each game.</p>
+        <p>Yes. Snake, Tetris, 2048, Block Breaker, Pong, Tic-Tac-Toe and Connect Four have on-screen controls, Dino Runner is tap-to-jump, Whack-a-Mole is tap-to-whack, Simon Says is tap-the-pads, Hangman has on-screen letter buttons, Minesweeper has a flag mode for touch, Sudoku has an on-screen number pad, Memory Match is tap-to-flip, Flappy Bird is a single tap, Fruit Catcher and Space Shooter use arrow keys or on-screen buttons, Word Scramble is type-the-letters, Sliding Puzzle is tap-a-tile, Rock Paper Scissors is tap-a-choice, Bubble Pop is tap-to-pop, Maze Escape has on-screen arrows, Typing Rush is type-the-word, Tower of Hanoi is tap-a-peg, Blackjack is tap-to-hit-or-stand, Dice Roll and Reaction Timer are tap-to-play, Coin Flip is tap-to-call, Number Guesser is type-a-number, Lights Out is tap-a-light, Color Match and Math Sprint are tap-the-answer, Higher or Lower is tap-higher-or-lower, Aim Trainer is tap-the-target, and Stopwatch Challenge is tap-to-start-and-stop. On desktop, the keyboard controls are listed under each game.</p>
       </details>
       <details>
         <summary>Which game should I start with?</summary>
@@ -1610,7 +1801,7 @@
       </details>
       <details>
         <summary>Are more games coming?</summary>
-        <p>Yes — the hub grows in daily batches of five. The latest batch added Dice Roll, Coin Flip, Reaction Timer, Number Guesser and Lights Out alongside the first twenty-five games. New games get added to this same hub rather than split across separate sites.</p>
+        <p>Yes — the hub grows in daily batches of five. The latest batch added Color Match, Higher or Lower, Math Sprint, Aim Trainer and Stopwatch Challenge alongside the first thirty games. New games get added to this same hub rather than split across separate sites.</p>
       </details>
       <details>
         <summary>Do my high scores get saved?</summary>
@@ -1624,7 +1815,7 @@
 <footer>
   <div class="wrap">
     <span><strong>HTML5 Games Hub</strong> — free browser games, no downloads.</span>
-    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman · Fruit Catcher · Word Scramble · Sliding Puzzle · Rock Paper Scissors · Space Shooter · Bubble Pop · Maze Escape · Typing Rush · Tower of Hanoi · Blackjack · Dice Roll · Coin Flip · Reaction Timer · Number Guesser · Lights Out</span>
+    <span>Snake · Tetris · 2048 · Memory Match · Flappy Bird · Block Breaker · Dino Runner · Minesweeper · Sudoku · Pong · Tic-Tac-Toe · Connect Four · Whack-a-Mole · Simon Says · Hangman · Fruit Catcher · Word Scramble · Sliding Puzzle · Rock Paper Scissors · Space Shooter · Bubble Pop · Maze Escape · Typing Rush · Tower of Hanoi · Blackjack · Dice Roll · Coin Flip · Reaction Timer · Number Guesser · Lights Out · Color Match · Higher or Lower · Math Sprint · Aim Trainer · Stopwatch Challenge</span>
   </div>
 </footer>
 
@@ -1664,7 +1855,12 @@ var GAMES = {
   coin:   { title:'Now playing: Coin Flip', sub:'Call heads or tails and build your streak.' },
   reaction:{ title:'Now playing: Reaction Timer', sub:'Wait for green, then click fast.' },
   guess:  { title:'Now playing: Number Guesser', sub:'Higher or lower — find the number.' },
-  lights: { title:'Now playing: Lights Out', sub:'Turn the whole board off.' }
+  lights: { title:'Now playing: Lights Out', sub:'Turn the whole board off.' },
+  color:  { title:'Now playing: Color Match', sub:'Tap the ink colour, not the word.' },
+  hilo:   { title:'Now playing: Higher or Lower', sub:'Call the next card and build your streak.' },
+  math:   { title:'Now playing: Math Sprint', sub:'Quick sums, four answers, one right.' },
+  aim:    { title:'Now playing: Aim Trainer', sub:'Hit 20 targets as fast as you can.' },
+  stopwatch:{ title:'Now playing: Stopwatch Challenge', sub:'Stop the clock on the target time.' }
 };
 var active = 'snake';
 var stoppers = {}; // name -> fn that halts loops
@@ -5129,6 +5325,367 @@ var Lights = (function(){
 })();
 
 
+/* ================= COLOR MATCH ================= */
+var ColorMatch = (function(){
+  var COLORS = [
+    { name: 'Red', hex: '#ef4444' },
+    { name: 'Blue', hex: '#3b82f6' },
+    { name: 'Green', hex: '#22c55e' },
+    { name: 'Yellow', hex: '#eab308' },
+    { name: 'Purple', hex: '#a855f7' },
+    { name: 'Orange', hex: '#f97316' }
+  ];
+  var elWord = document.getElementById('colorWord'), elMsg = document.getElementById('colorMsg'),
+      elRight = document.getElementById('colorRight'), elTotal = document.getElementById('colorTotal'),
+      elBest = document.getElementById('colorBest'), elPause = document.getElementById('colorPause');
+  var btns = [0,1,2,3].map(function(i){ return document.getElementById('colorBtn' + i); });
+  var options, ink, right, total, streak, best, paused;
+  function sync(){
+    elRight.textContent = right; elTotal.textContent = total; elBest.textContent = best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    btns.forEach(function(b){ b.disabled = paused; });
+  }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function next(){
+    ink = Math.floor(Math.random() * COLORS.length);
+    var word = Math.floor(Math.random() * COLORS.length);
+    if (Math.random() < 0.85){ while (word === ink) word = Math.floor(Math.random() * COLORS.length); }
+    elWord.textContent = COLORS[word].name.toUpperCase();
+    elWord.style.color = COLORS[ink].hex;
+    var pool = COLORS.map(function(_, i){ return i; }).filter(function(i){ return i !== ink; });
+    options = shuffle([ink].concat(shuffle(pool).slice(0, 3)));
+    btns.forEach(function(b, i){
+      b.textContent = COLORS[options[i]].name;
+      b.style.background = COLORS[options[i]].hex;
+      b.style.color = '#fff';
+      b.style.borderColor = 'transparent';
+    });
+  }
+  function pick(i){
+    if (paused) return;
+    total++;
+    if (options[i] === ink){
+      right++; streak++; if (streak > best) best = streak;
+      elMsg.textContent = 'Correct — the ink was ' + COLORS[ink].name + '. Streak: ' + streak + '.';
+    } else {
+      elMsg.textContent = 'No — the ink was ' + COLORS[ink].name + ', you tapped ' + COLORS[options[i]].name + '. Streak reset.';
+      streak = 0;
+    }
+    next(); sync();
+  }
+  function reset(){
+    right = 0; total = 0; streak = 0; paused = false;
+    elMsg.textContent = 'Tap the colour of the ink — not the word it spells.';
+    next(); sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Tap the colour of the ink.'; sync(); }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ pick(i); }); });
+  document.getElementById('colorRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  best = 0;
+  reset();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k >= '1' && k <= '4'){ pick(parseInt(k, 10) - 1); return true; }
+      return false;
+    },
+    start: function(){ if (paused){ paused = false; sync(); } },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= HIGHER OR LOWER ================= */
+var HiLo = (function(){
+  var LABELS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  var elCard = document.getElementById('hiloCard'), elMsg = document.getElementById('hiloMsg'),
+      elStreak = document.getElementById('hiloStreak'), elRight = document.getElementById('hiloRight'),
+      elBest = document.getElementById('hiloBest'), elPause = document.getElementById('hiloPause'),
+      elHigher = document.getElementById('hiloHigher'), elLower = document.getElementById('hiloLower');
+  var current, streak, right, best, paused;
+  function draw(){ return 1 + Math.floor(Math.random() * 13); }
+  function sync(){
+    elCard.textContent = LABELS[current - 1];
+    elStreak.textContent = streak; elRight.textContent = right; elBest.textContent = best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    elHigher.disabled = paused; elLower.disabled = paused;
+  }
+  function call(higher){
+    if (paused) return;
+    var next = draw();
+    if (next === current){
+      elMsg.textContent = 'Another ' + LABELS[next - 1] + ' — a tie. Streak kept, call again.';
+    } else if ((next > current) === higher){
+      streak++; right++; if (streak > best) best = streak;
+      elMsg.textContent = LABELS[next - 1] + ' — correct! Streak: ' + streak + '. Higher or lower than ' + LABELS[next - 1] + '?';
+    } else {
+      elMsg.textContent = LABELS[next - 1] + ' — wrong call. Streak reset. Higher or lower than ' + LABELS[next - 1] + '?';
+      streak = 0;
+    }
+    current = next;
+    sync();
+  }
+  function reset(){
+    current = draw(); streak = 0; right = 0; paused = false;
+    elMsg.textContent = 'Will the next card be higher or lower than ' + LABELS[current - 1] + '?';
+    sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Will the next card be higher or lower?'; sync(); }
+  elHigher.addEventListener('click', function(){ call(true); });
+  elLower.addEventListener('click', function(){ call(false); });
+  document.getElementById('hiloRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  best = 0;
+  reset();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === 'ArrowUp'){ call(true); return true; }
+      if (k === 'ArrowDown'){ call(false); return true; }
+      return false;
+    },
+    start: function(){ if (paused){ paused = false; sync(); } },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= MATH SPRINT ================= */
+var MathSprint = (function(){
+  var elQ = document.getElementById('mathQuestion'), elMsg = document.getElementById('mathMsg'),
+      elRight = document.getElementById('mathRight'), elTotal = document.getElementById('mathTotal'),
+      elBest = document.getElementById('mathBest'), elPause = document.getElementById('mathPause');
+  var btns = [0,1,2,3].map(function(i){ return document.getElementById('mathBtn' + i); });
+  var answer, options, right, total, streak, best, paused;
+  function sync(){
+    elRight.textContent = right; elTotal.textContent = total; elBest.textContent = best;
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    btns.forEach(function(b){ b.disabled = paused; });
+  }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function next(){
+    var op = ['+', '−', '×'][Math.floor(Math.random() * 3)];
+    var a, b;
+    if (op === '+'){ a = 3 + Math.floor(Math.random() * 48); b = 3 + Math.floor(Math.random() * 48); answer = a + b; }
+    else if (op === '−'){ a = 10 + Math.floor(Math.random() * 60); b = 2 + Math.floor(Math.random() * (a - 2)); answer = a - b; }
+    else { a = 3 + Math.floor(Math.random() * 10); b = 3 + Math.floor(Math.random() * 10); answer = a * b; }
+    elQ.textContent = a + ' ' + op + ' ' + b + ' = ?';
+    var wrong = [];
+    while (wrong.length < 3){
+      var delta = [1, -1, 2, -2, 10, -10, 3, -3][Math.floor(Math.random() * 8)];
+      var cand = answer + delta;
+      if (cand >= 0 && cand !== answer && wrong.indexOf(cand) === -1) wrong.push(cand);
+    }
+    options = shuffle([answer].concat(wrong));
+    btns.forEach(function(btn, i){ btn.textContent = options[i]; });
+  }
+  function pick(i){
+    if (paused) return;
+    total++;
+    if (options[i] === answer){
+      right++; streak++; if (streak > best) best = streak;
+      elMsg.textContent = 'Correct — ' + answer + '. Streak: ' + streak + '. Next one:';
+    } else {
+      elMsg.textContent = 'No — the answer was ' + answer + '. Streak reset. Next one:';
+      streak = 0;
+    }
+    next(); sync();
+  }
+  function reset(){
+    right = 0; total = 0; streak = 0; paused = false;
+    elMsg.textContent = 'Pick the right answer as fast as you can.';
+    next(); sync();
+  }
+  function togglePause(){ paused = !paused; elMsg.textContent = paused ? 'Paused.' : 'Pick the right answer.'; sync(); }
+  btns.forEach(function(b, i){ b.addEventListener('click', function(){ pick(i); }); });
+  document.getElementById('mathRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  best = 0;
+  reset();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k >= '1' && k <= '4'){ pick(parseInt(k, 10) - 1); return true; }
+      return false;
+    },
+    start: function(){ if (paused){ paused = false; sync(); } },
+    stop: function(){ if (!paused){ paused = true; sync(); } }
+  };
+})();
+
+/* ================= AIM TRAINER ================= */
+var Aim = (function(){
+  var GOAL = 20;
+  var elBox = document.getElementById('aimBox'), elTarget = document.getElementById('aimTarget'),
+      elMsg = document.getElementById('aimMsg'), elHits = document.getElementById('aimHits'),
+      elMisses = document.getElementById('aimMisses'), elBest = document.getElementById('aimBest'),
+      elPause = document.getElementById('aimPause'), elStart = document.getElementById('aimStart');
+  var hits, misses, best, paused, playing, startedAt, banked;
+  function elapsed(){ return banked + (playing && !paused ? Date.now() - startedAt : 0); }
+  function sync(){
+    elHits.textContent = hits; elMisses.textContent = misses;
+    elBest.textContent = best === null ? '—' : (best / 1000).toFixed(2) + 's';
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    elStart.disabled = playing && !paused;
+    elTarget.disabled = paused || !playing;
+  }
+  function place(){
+    elTarget.style.left = (8 + Math.random() * 84) + '%';
+    elTarget.style.top = (10 + Math.random() * 80) + '%';
+  }
+  function begin(){
+    if (playing && !paused) return;
+    if (paused && playing){ togglePause(); return; }
+    hits = 0; misses = 0; banked = 0; paused = false; playing = true;
+    startedAt = Date.now();
+    elTarget.hidden = false;
+    place();
+    elMsg.textContent = 'Go — hit the target ' + GOAL + ' times.';
+    sync();
+  }
+  function hit(e){
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (!playing || paused) return;
+    hits++;
+    if (hits >= GOAL){
+      var ms = elapsed();
+      playing = false;
+      elTarget.hidden = true;
+      if (best === null || ms < best) best = ms;
+      elMsg.textContent = 'Done — ' + GOAL + ' hits in ' + (ms / 1000).toFixed(2) + 's with ' + misses + ' misses. Press Start to go again.';
+    } else {
+      elMsg.textContent = hits + ' / ' + GOAL + ' hits.';
+      place();
+    }
+    sync();
+  }
+  function miss(){
+    if (!playing || paused) return;
+    misses++;
+    elMsg.textContent = 'Miss — ' + hits + ' / ' + GOAL + ' hits, ' + misses + ' misses.';
+    sync();
+  }
+  function reset(){
+    hits = 0; misses = 0; banked = 0; paused = false; playing = false;
+    elTarget.hidden = true;
+    elMsg.textContent = 'Press Start, then hit the target ' + GOAL + ' times as fast as you can.';
+    sync();
+  }
+  function togglePause(){
+    if (playing){
+      if (!paused){ banked = elapsed(); paused = true; }
+      else { paused = false; startedAt = Date.now(); }
+    } else {
+      paused = !paused;
+    }
+    elMsg.textContent = paused ? 'Paused.' : (playing ? hits + ' / ' + GOAL + ' hits.' : 'Press Start when ready.');
+    sync();
+  }
+  elTarget.addEventListener('click', hit);
+  elBox.addEventListener('click', miss);
+  elStart.addEventListener('click', begin);
+  document.getElementById('aimRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  best = null;
+  reset();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === ' '){ begin(); return true; }
+      return false;
+    },
+    start: function(){ if (paused && !playing){ paused = false; sync(); } },
+    stop: function(){ if (!paused) togglePause(); }
+  };
+})();
+
+/* ================= STOPWATCH CHALLENGE ================= */
+var Stopwatch = (function(){
+  var elFace = document.getElementById('stopwatchFace'), elMsg = document.getElementById('stopwatchMsg'),
+      elTarget = document.getElementById('stopwatchTarget'), elLast = document.getElementById('stopwatchLast'),
+      elBest = document.getElementById('stopwatchBest'), elPause = document.getElementById('stopwatchPause'),
+      elBtn = document.getElementById('stopwatchBtn');
+  var target, best, paused, running, startedAt, banked, timer;
+  function elapsed(){ return banked + (running && !paused ? Date.now() - startedAt : 0); }
+  function fmt(ms){ return (ms / 1000).toFixed(2); }
+  function sync(){
+    elTarget.textContent = fmt(target) + 's';
+    elBest.textContent = best === null ? '—' : fmt(best) + 's';
+    elPause.textContent = paused ? 'Resume' : 'Pause';
+    elBtn.textContent = running ? 'Stop' : 'Start';
+  }
+  function tick(){ elFace.textContent = fmt(elapsed()); }
+  function press(){
+    if (paused) return;
+    if (!running){
+      running = true; banked = 0; startedAt = Date.now();
+      clearInterval(timer);
+      timer = setInterval(tick, 10);
+      elMsg.textContent = 'Running… stop at ' + fmt(target) + 's.';
+      sync();
+      return;
+    }
+    var ms = elapsed();
+    running = false;
+    clearInterval(timer);
+    var err = Math.abs(ms - target);
+    elFace.textContent = fmt(ms);
+    elLast.textContent = fmt(err) + 's';
+    if (best === null || err < best) best = err;
+    elMsg.textContent = err <= 30 ? 'Elite — ' + fmt(ms) + 's, only ' + fmt(err) + 's off the ' + fmt(target) + 's target!'
+      : err <= 100 ? 'Sharp — ' + fmt(ms) + 's, ' + fmt(err) + 's off. Press Start to try again.'
+      : fmt(ms) + 's — ' + fmt(err) + 's ' + (ms < target ? 'early' : 'late') + '. Press Start to try again.';
+    sync();
+  }
+  function reset(){
+    clearInterval(timer);
+    running = false; paused = false; banked = 0;
+    target = 3000 + Math.floor(Math.random() * 21) * 250;
+    elFace.textContent = '0.00';
+    elMsg.textContent = 'Press Start, count in your head, and stop as close to ' + fmt(target) + 's as you can.';
+    sync();
+  }
+  function togglePause(){
+    if (running){
+      if (!paused){ banked = elapsed(); paused = true; clearInterval(timer); tick(); }
+      else { paused = false; startedAt = Date.now(); clearInterval(timer); timer = setInterval(tick, 10); }
+    } else {
+      paused = !paused;
+    }
+    elMsg.textContent = paused ? 'Paused.' : (running ? 'Running… stop at ' + fmt(target) + 's.' : 'Press Start when ready.');
+    sync();
+  }
+  elBtn.addEventListener('click', press);
+  document.getElementById('stopwatchRestart').addEventListener('click', reset);
+  elPause.addEventListener('click', togglePause);
+  best = null; target = 5000;
+  reset();
+  target = 5000;
+  elMsg.textContent = 'Press Start, count in your head, and stop as close to 5.00s as you can.';
+  sync();
+  return {
+    key: function(k){
+      if (k === 'p' || k === 'P'){ togglePause(); return true; }
+      if (k === ' '){ press(); return true; }
+      return false;
+    },
+    start: function(){ if (paused && !running){ paused = false; sync(); } },
+    stop: function(){ if (!paused) togglePause(); }
+  };
+})();
+
+
 stoppers.snake = Snake.stop;
 stoppers.tetris = Tetris.stop;
 stoppers.g2048 = G2048.stop;
@@ -5159,10 +5716,20 @@ stoppers.coin = Coin.stop;
 stoppers.reaction = Reaction.stop;
 stoppers.guess = Guess.stop;
 stoppers.lights = Lights.stop;
+stoppers.color = ColorMatch.stop;
+stoppers.hilo = HiLo.stop;
+stoppers.math = MathSprint.stop;
+stoppers.aim = Aim.stop;
+stoppers.stopwatch = Stopwatch.stop;
+starters.color = ColorMatch.start;
+starters.hilo = HiLo.start;
+starters.math = MathSprint.start;
+starters.aim = Aim.start;
+starters.stopwatch = Stopwatch.start;
 starters.memory = function(){}; // memory board is always ready
 
 document.addEventListener('keydown', function(e){
-  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman, catch: Catcher, scramble: Scramble, slide: Slide, rps: RPS, shooter: Shooter, bubble: Bubble, maze: Maze, typing: Typing, hanoi: Hanoi, blackjack: Blackjack, dice: Dice, coin: Coin, reaction: Reaction, guess: Guess, lights: Lights };
+  var games = { snake: Snake, tetris: Tetris, g2048: G2048, memory: Memory, flappy: Flappy, breaker: Breaker, dino: Dino, minesweeper: Minesweeper, sudoku: Sudoku, pong: Pong, tictactoe: TicTacToe, connect4: ConnectFour, whack: Whack, simon: Simon, hangman: Hangman, catch: Catcher, scramble: Scramble, slide: Slide, rps: RPS, shooter: Shooter, bubble: Bubble, maze: Maze, typing: Typing, hanoi: Hanoi, blackjack: Blackjack, dice: Dice, coin: Coin, reaction: Reaction, guess: Guess, lights: Lights, color: ColorMatch, hilo: HiLo, math: MathSprint, aim: Aim, stopwatch: Stopwatch };
   var g = games[active];
   if (!g) return;
   var tag = (e.target && e.target.tagName) || '';
